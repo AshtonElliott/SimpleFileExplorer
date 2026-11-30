@@ -322,7 +322,7 @@ realization step 2 · Pass
 | | |
 |---|---|
 | **Tests written / passing / failing** |  |
-| **How the suite is run** | Run the powershell scripts to set up test directories, and manually navigate through them with the app while exercising the corresponding function. |
+| **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding function. |
 | **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
 | **Defects these tests actually found** |  |
 
@@ -355,10 +355,8 @@ performance and the behaviour of the system under load or with a dependency down
 derived from your own code; and anything in 4.2 marked NONE.
 -->
 
-<!--
 **(Temporary Draft..)**
 The test suite cannot guarantee that Simple File Explorer will behave correctly in every environment or for every possible file system configuration. Testing is limited to the inputs, directories, operating system environments, and scenarios covered by the available tests. Unexpected file system conditions, inaccessible directories, unusual file types, or other untested cases may still cause errors or unexpected behavior.
--->
 
 ### 4.7 Known defects and limitations
 
@@ -368,7 +366,6 @@ A defect you report costs you nothing. A defect the grader finds that you did no
 |---|---|---|---|
 | ID-01 | Sidebar functionality is limited to supported drives and folder history; other expected shortcuts are not fully implemented. | Users have fewer navigation shortcuts than originally intended. | The sidebar functionality was reduced in scope and not fully implemented. |
 | ID-02 | GUI error reporting is not fully implemented. | Users have fewer navigation shortcuts than originally intended. | Error handling/reporting was not completed within the project scope and time constraints. |
-
 
 ---
 
@@ -448,8 +445,8 @@ before you build your slides; they are what you are marked against.
 | | |
 |---|---|
 | **The end-to-end scenario we will show** | |
-| **Who presents which part** |George Chakiath Dani : | Austin Robson : |Yukai Ma : ||||
-| **What we will show live vs. from a recording** |we will show the recording |
+| **Who presents which part** | George Chakiath Dani - , Austin Robson - , Yukai Ma - , |
+| **What we will show live vs. from a recording** | we will show the recording |
 | **Fallback if the live run fails** | Demonstration recordings for each segment will be made in case of live errors |
 | **Data we will use (no real personal data, no credentials)** | Example folder, filled with example files and subfolders |
 
