@@ -150,7 +150,7 @@ Commenting this out, because placeholder text risks being mistaken as complete t
 |---|---|
 | **What we built, in two sentences** | Simple File Explorer (SFE) is a Java-based file exploration application designed to provide users with a way to browse directories and search through a graphical interface in a short amount of time. It uses java functions to support file exploration while keeping file access read-only. |
 | **What works end to end today** | File viewing and opening, folder navigation, drive shortcuts, folder history, searching keywords |
-| **What does not work, or was not built** | Thumbnail generation - extraneous and ultimately out-of-scope feature for simple file explorer app. |
+| **What does not work, or was not built** | Thumbnail generation - extraneous and ultimately out-of-scope feature for simple file explorer app. File Manipulation - Involves many checks and safeguards that are  out of scope for a read only application. |
 | **The single most important thing we learned** | Developing a functional file explorer requires more than displaying files; reliable navigation, accurate file information, and effective search are essential to providing a useful user experience. |
 
 ---
@@ -207,9 +207,9 @@ is a defect. A credential in the repository is a serious one.
 |---|---|
 | **Prerequisites and versions** | Java JDK installed and configured on the system PATH.  |
 | **Clone** | git clone https://github.com/AshtonElliott/SimpleFileExplorer.git |
-| **Build (one command, if possible)** | User must install java on their machine. Then, from cmd (command line): git clone https://github.com/AshtonElliott/SimpleFileExplorer.git; javac app.java |
+| **Build (one command, if possible)** | git clone https://github.com/AshtonElliott/SimpleFileExplorer.git; javac app.java |
 | **Run** | java app |
-| **Run the tests** |  |
+| **Run the tests** | javac testapp.java; java testapp |
 | **Configuration not in the repository** | N/A |
 | **Verified by (name, machine, date)** | |
 <!-- Specified the required Java version, operating system, WSL (If applicable), and any additional dependencies -->
@@ -273,11 +273,10 @@ You cannot test everything and nobody expects you to. Say what you judged to be 
 
 | What could go wrong | How bad would it be | What we did about it |
 |---|---|---|
-| Working Directory did not display all files | Fails FR-01 by displaying incomplete data | Tested file and folder information against the actual contents of the selected directory. |
-| Folder navigation does not work consistently | Fails FR-02 by creating inconsistency with core functions | Tested navigation between directories and opening folders. |
+| Working Directory did not display all files | Fails FR-01 by displaying incomplete data | Tested working directory result count against the actual contents of the directory. |
+| Folder navigation does not work consistently | Fails FR-02 by creating inconsistency with core functions | Tested navigation between directories and jumping to new ones with the folder field. |
 | Search fails to return the correct results.	|	Users may be unable to locate files or folders. | Tested searches using different search terms and directory contents. |
 | The application fails when an invalid path or inaccessible directory is encountered. | The application may crash or prevent users from continuing. | Tested invalid paths and error handling where applicable. |
-
 
 ### 4.2 Partitions and boundaries
 
@@ -294,9 +293,9 @@ Boundary values: 14:59 · 15:00 · 15:01 · Test ID, or NONE: T4, T5; 15:01 NONE
 
 | Input | Classes the specification distinguishes | Boundary values | Test ID, or NONE |
 |---|---|---|---|
-| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path | T-01, T-02, T-03, T-04 |
-| Search query | Matching query, no-match query, empty query | Empty string, single-character query, exact match | T-05, T-06, T-07 |
-| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-08, T-09, T-10 |
+| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path |  |
+| Search query | Matching query, no-match query, empty query | Empty string, single-character query, exact match |  |
+| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-01 |
 
 ### 4.3 Test inventory and oracle sources
 
@@ -311,11 +310,12 @@ realization step 2 · Pass
 
 | ID | What it exercises | Oracle: the expected result | Source of that oracle | Result |
 |---|---|---|---|---|
-| T-01 | Displaying file information | File information displayed in the GUI matches the actual file data. | FR-01 | |
-| T-02 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 | |
-| T-03 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 | |
-| T-04 | Sidebar navigation | Sidebar displays supported drives and folder history for navigation. | FR-04 | |
-| T-05 | Error handling | 	Errors encountered during file system operations are handled without causing unexpected application failure. | FR-05 | |
+| T-01 | Displaying correct file count  | File count displayed in the GUI matches the actual file count. | FR-01 |  |
+| T-02 | Displaying correct file attributes | File size will match readings from dedicated tools | FR-01 |  |
+| T-03 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 |  |
+| T-04 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 |  |
+| T-05 | Sidebar navigation | Sidebar displays supported drives and folder history for navigation. | FR-04 |  |
+| T-06 | Error handling | Errors encountered during file system operations are handled without causing unexpected application failure. | FR-05 | |
 
 ### 4.4 Results
 
@@ -323,7 +323,7 @@ realization step 2 · Pass
 |---|---|
 | **Tests written / passing / failing** |  |
 | **How the suite is run** |  |
-| **Any test that is flaky, and why** |  |
+| **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
 | **Defects these tests actually found** |  |
 
 ### 4.5 Two numbers, not one
@@ -354,8 +354,11 @@ Candidates worth considering: design defects that the code implements faithfully
 performance and the behaviour of the system under load or with a dependency down; anything whose oracle you
 derived from your own code; and anything in 4.2 marked NONE.
 -->
+
+<!--
 **(Temporary Draft..)**
 The test suite cannot guarantee that Simple File Explorer will behave correctly in every environment or for every possible file system configuration. Testing is limited to the inputs, directories, operating system environments, and scenarios covered by the available tests. Unexpected file system conditions, inaccessible directories, unusual file types, or other untested cases may still cause errors or unexpected behavior.
+-->
 
 ### 4.7 Known defects and limitations
 
