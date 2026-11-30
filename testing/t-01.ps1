@@ -1,7 +1,9 @@
 # generate random number of files in a folder, and check that sfe can read the correct amount
-if (!(Test-Path t-01)) {
-	New-Item -ItemType Directory -Force -Path t-01
+if (Test-Path t-01) {
+	Remove-Item -Recurse -Confirm -Path t-01
 }
+
+New-Item -ItemType Directory -Force -Path t-01
 
 $RandomNumber = Get-Random -Minimum 9000 -Maximum 12000
 

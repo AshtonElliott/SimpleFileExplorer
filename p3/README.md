@@ -310,8 +310,8 @@ realization step 2 · Pass
 
 | ID | What it exercises | Oracle: the expected result | Source of that oracle | Result |
 |---|---|---|---|---|
-| T-01 | Displaying correct file count  | File count displayed in the GUI matches the actual file count. | FR-01 |  |
-| T-02 | Displaying correct file attributes | File size will match readings from dedicated tools | FR-01 |  |
+| T-01 | Displaying correct file count | File count displayed in the GUI matches the actual file count. | FR-01 | Pass - GUI showed accurate post count across 5 runs |
+| T-02 | Displaying correct file attributes | File size will match readings from dedicated tools | FR-01 | Pass |
 | T-03 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 |  |
 | T-04 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 |  |
 | T-05 | Sidebar navigation | Sidebar displays supported drives and folder history for navigation. | FR-04 |  |
@@ -322,7 +322,7 @@ realization step 2 · Pass
 | | |
 |---|---|
 | **Tests written / passing / failing** |  |
-| **How the suite is run** |  |
+| **How the suite is run** | Run the powershell scripts to set up test directories, and manually navigate through them with the app while exercising the corresponding function. |
 | **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
 | **Defects these tests actually found** |  |
 
