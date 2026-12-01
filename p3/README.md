@@ -511,7 +511,8 @@ version-history screenshots with names and pre-deadline timestamps.
 
 | Member | Date | Section written or reviewed | Where this is shown in the screenshots |
 |---|---|---|---|
-| | | | |
+| George Chakiath Dani | Nov. 22 – Dec. 1, 2026 | Sections 1–8, with primary contributions to Sections 6–8 and earlier revisions to Sections 1–5 | GitHub commit history for p3/README.md on george_branch. |
+
 
 ### Appendix B: Clean-clone build transcript
 
