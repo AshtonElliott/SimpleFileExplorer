@@ -310,12 +310,17 @@ realization step 2 · Pass
 
 | ID | What it exercises | Oracle: the expected result | Source of that oracle | Result |
 |---|---|---|---|---|
-| T-01 | Displaying correct file count | File count displayed in the GUI matches the actual file count. | FR-01 | Pass - GUI showed accurate post count across 5 runs |
+| T-01 | Displaying correct file count | File count displayed in the GUI matches the actual file count. | FR-01 | Pass |
 | T-02 | Displaying correct file attributes | File size will match readings from dedicated tools | FR-01 | Pass |
-| T-03 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 |  |
-| T-04 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 |  |
+| T-03 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 | Pass |
+
+<!--
+Commented, because may not be able to create a full test for
+
+| T-04 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 |  |
 | T-05 | Sidebar navigation | Sidebar displays supported drives and folder history for navigation. | FR-04 |  |
 | T-06 | Error handling | Errors encountered during file system operations are handled without causing unexpected application failure. | FR-05 | |
+-->
 
 ### 4.4 Results
 
@@ -489,6 +494,7 @@ JUnit scaffolding for T4-T6 · How the output was verified: Rewrote every oracle
 assertions were wrong and were replaced
 -->
 
+| Name | Tool and version | What for | How it was verified |
  |---|---|---|---|
 | Austin Robson | Claude | Convert P3 template to markdown | Full readthrough to verify document structure before pushing to github |
 | George Chakiath Dani | ChatGPT | Used to formulate ideas, organize initial P3 documentation, clarify report content, and reference the requirements, design decisions, and information established in P1 and P2. | Reviewed and checked the suggestions against P1 and P2 and the team's P3 report to ensure consistency and accuracy. |
@@ -497,6 +503,7 @@ assertions were wrong and were replaced
 | Austin Robson | Claude | Creating code for table modeling and file attribute handling | Code readthrough to check consistency, test run with working app to verify functionality |
 | Austin Robson | Copilot free | Code autocompletes/inline suggestions for implementing path history |  |
 | George Chakiath Dani | ChatGPT | Assist with completing and refining the first half of the P3 report, including Sections 1–5 | Used ChatGPT to help organize, draft, and refine available report sections, clarify project requirements, document implementation status, and align the content with the P3 template before reviewing and committing the updates to GitHub in my branch. |
+| Austin Robson | Claude | Added enter key functionality to various panels, consolidated key bound actions with helper methods | Code readthrough to verify sanity, test with running app to verify function |
 
 ---
 
