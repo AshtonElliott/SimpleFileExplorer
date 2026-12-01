@@ -86,8 +86,9 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | George Chakiath Dani | Updated P3 report Section 0.4 (Changes since P2) with responses and status for the seven P2 feedback items. | Commit: eac6df8 | GitHub repository |
 | George Chakiath Dani | Updated P3 report Section 1 (Executive summary) with verified capabilities from app.java, implementation gaps, and architectural takeaways. | Commit: 700ff05 | GitHub repository |
 | Ashton Elliott | Reviewed and Merged Code branches together. | Commit 4aeadb0 | Github Repository |
-|Yukai Ma|edit section.6 |merge history|GitHub repository|
-| George Chakiath Dani | Updated P3 requirements traceability (Section 5.1), including requirement status and design-element mapping. | Commit: a1fe6cb | GitHub repository |
+| George Chakiath Dani | Updated P3 requirements traceability for Sections 0 - 5, including requirement status and design-element mapping. | Commit: a1fe6cb |GitHub repository, george_branch, p3/README.md |
+| George Chakiath Dani | Primarily completed and refined Sections 6–8 of the P3 report, covering limitations, risks, next steps, demonstration planning, and individual contribution evidence. Also made earlier revisions to Sections 1–5. Updated `p3/README.md`. | Commit: b1df9e7 | GitHub repository, george_branch, p3/README.md |
+| George Chakiath Dani | Added Appendix A: Collaboration Evidence to Section 10 of p3/README.md, documenting contributions to Sections 1–8. | Commit: ca27a5e | GitHub repository, george_branch, p3/README.md |
 
 
 ### 0.3 Where your evidence lives
@@ -480,7 +481,7 @@ Copying another member's entry with the names changed is visible and is treated 
 
 | Member | What I produced · where to verify it · one thing I got wrong and fixed |
 |---|---|
-| | |
+| George Chakiath Dani | Assisted with completing and refining the first half of the P3 report, including Sections 1–5. Updated documentation, clarified requirements and implementation status, and revised content to better align with the P3 template. Verified in p3/README.md through commits on george_branch, subsequently merged into main. Initially left several report sections incomplete, then revisited and refined them to improve clarity and completeness. |
 
 ---
 
@@ -512,6 +513,8 @@ assertions were wrong and were replaced
 | Austin Robson | Claude | Creating code for table modeling and file attribute handling | Code readthrough to check consistency, test run with working app to verify functionality |
 | Austin Robson | Copilot free | Code autocompletes/inline suggestions for implementing path history |  |
 | George Chakiath Dani | ChatGPT | Assist with completing and refining the first half of the P3 report, including Sections 1–5 | Used ChatGPT to help organize, draft, and refine available report sections, clarify project requirements, document implementation status, and align the content with the P3 template before reviewing and committing the updates to GitHub in my branch. |
+| George Chakiath Dani | ChatGPT | Complete and refine P3 report Sections 6–8 | Used ChatGPT to help organize and draft the limitations, risks, and next steps; develop the demonstration plan; and document individual contributions and supporting evidence in the P3 report. |
+| George Chakiath Dani | ChatGPT | Complete and refine Section 10 of the P3 report. | Used ChatGPT to help organize Appendix A collaboration evidence, update the contribution table, and refine evidence descriptions for prior contributions. |
 | Austin Robson | Claude | Added enter key functionality to various panels, consolidated key bound actions with helper methods | Code readthrough to verify sanity, test with running app to verify function |
 
 ---
@@ -529,7 +532,8 @@ version-history screenshots with names and pre-deadline timestamps.
 
 | Member | Date | Section written or reviewed | Where this is shown in the screenshots |
 |---|---|---|---|
-| | | | |
+| George Chakiath Dani | Nov. 22 – Dec. 1, 2026 | Sections 1–8, with primary contributions to Sections 6–8 and earlier revisions to Sections 1–5 | GitHub commit history for p3/README.md on george_branch. |
+
 
 ### Appendix B: Clean-clone build transcript
 
