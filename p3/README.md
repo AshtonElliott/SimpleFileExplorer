@@ -421,8 +421,9 @@ Three to five items. Each one: the limitation, the risk it creates, and the firs
 
 | Limitation | Risk it creates | First thing we would do next |
 |---|---|---|
-| | | |
-
+| Sidebar functionality is limited to drives and folder history. | Users may have fewer convenient navigation shortcuts than originally intended. | Expand sidebar functionality to support commonly used folders and improve navigation shortcuts. |
+| GUI error reporting is not fully implemented. | Users may not receive clear feedback when file system operations fail. | Implement user-friendly error messages for common file system errors, such as inaccessible paths and invalid directory selections. |
+| Automated testing is limited or not formally documented. | Changes could introduce regressions that may not be detected before release. | Develop a repeatable test suite covering file information, navigation, search, and error handling. |
 ---
 
 ## 7 Demonstration plan
@@ -439,9 +440,9 @@ before you build your slides; they are what you are marked against.
 
 | | |
 |---|---|
-| **The end-to-end scenario we will show** | |
+| **The end-to-end scenario we will show** | Open the application, navigate through folders, display file information, and search for a file or folder using the GUI. |
 | **Who presents which part** | |
-| **What we will show live vs. from a recording** | |
+| **What we will show live vs. from a recording** | Demonstrate folder navigation, file information, and search live. Use a recording if a feature fails during the demonstration. |
 | **Fallback if the live run fails** | Demonstration recordings for each segment will be made in case of live errors |
 | **Data we will use (no real personal data, no credentials)** | Example folder, filled with example files and subfolders |
 
@@ -461,7 +462,7 @@ Copying another member's entry with the names changed is visible and is treated 
 
 | Member | What I produced · where to verify it · one thing I got wrong and fixed |
 |---|---|
-| | |
+| George Chakiath Dani | Assisted with completing and refining the first half of the P3 report, including Sections 1–5. Updated documentation, clarified requirements and implementation status, and revised content to better align with the P3 template. Verified in p3/README.md through commits on george_branch, subsequently merged into main. Initially left several report sections incomplete, then revisited and refined them to improve clarity and completeness. |
 
 ---
 
