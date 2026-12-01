@@ -37,7 +37,7 @@ Late work is not accepted -->
 |---|---|
 | **Project title** | Simple File Explorer |
 | **Team number and section** | Team 4, Section .010 |
-| **Team members (name · net ID)** | George Chakiath Dani * gnc230001, Austin Robson * axr230166 |
+| **Team members (name · net ID)** | George Chakiath Dani * gnc230001; Austin Robson * axr230166; Yukai Ma * dal833810 |
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | p3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
@@ -140,9 +140,6 @@ would do next. Write it after sections 3 to 6 exist, because until then you do n
 No background, no history of the team, no restating of the problem statement from P1.
 -->
 
-| | |
-|---|---|
-| **What we built, in two sentences** | Simple File Explorer (SFE) is a Java-based file exploration application designed to provide users with a way to browse directories and search through a graphical interface in a short amount of time. It uses java functions and command line tools to support file exploration while keeping file access read-only. |
 <!--
 | **What works end to end today** | TBD/ Work in progress - list the features that were verified successfully in the final application, including browsing, folder navigation, searching, and quick access, as applicable. |
 | **What does not work, or was not built** | TBD/ Work in progress - list known bugs, incomplete features, unsupported functionality, and features excluded from the project scope. |
@@ -150,8 +147,11 @@ No background, no history of the team, no restating of the problem statement fro
 
 Commenting this out, because placeholder text risks being mistaken as complete text.
 -->
-| **What works end to end today** | Users can browse directories, navigate folders, view file information, and search for files and folders through the graphical interface. |
-| **What does not work, or was not built** | Thumbnail generation - extraneous and ultimately out-of-scope feature for simple file explorer app. |
+| | |
+|---|---|
+| **What we built, in two sentences** | Simple File Explorer (SFE) is a Java-based file exploration application designed to provide users with a way to browse directories and search through a graphical interface in a short amount of time. It uses java functions to support file exploration while keeping file access read-only. |
+| **What works end to end today** | File viewing and opening, folder navigation, drive shortcuts, folder history, searching keywords |
+| **What does not work, or was not built** | Thumbnail generation - extraneous and ultimately out-of-scope feature for simple file explorer app. File Manipulation - Involves many checks and safeguards that are  out of scope for a read only application. |
 | **The single most important thing we learned** | Developing a functional file explorer requires more than displaying files; reliable navigation, accurate file information, and effective search are essential to providing a useful user experience. |
 
 ---
@@ -170,7 +170,7 @@ List the requirements from your P2 baseline that the delivered system actually s
 | FR-02 | Folders shall be navigable via mouse or keyboard actions. | Yes |
 | FR-03 | Users shall search for strings in directory/file names and contents. | Yes |
 | FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar. | Partly - Separated into two different sidebars, only supports drives and folder history |
-| FR-05 | GUI error reporting | No – GUI error reporting was deferred and not fully implemented.  |
+| FR-05 | GUI error reporting | Partly - Certain errors, such as "Folder not found", will be reported in GUI status footer. Errors not specified in the code will not be caught and displayed in the footer. |
 
 ### 2.2 Dropped or deferred, and why 
 
@@ -208,9 +208,9 @@ is a defect. A credential in the repository is a serious one.
 |---|---|
 | **Prerequisites and versions** | Java JDK installed and configured on the system PATH.  |
 | **Clone** | git clone https://github.com/AshtonElliott/SimpleFileExplorer.git |
-| **Build (one command, if possible)** | User must install java on their machine. Then, from cmd (command line): git clone https://github.com/AshtonElliott/SimpleFileExplorer.git; javac app.java |
+| **Build (one command, if possible)** | git clone https://github.com/AshtonElliott/SimpleFileExplorer.git; javac app.java |
 | **Run** | java app |
-| **Run the tests** | No separate automated test command documented. |
+| **Run the tests** | javac testapp.java; java testapp |
 | **Configuration not in the repository** | N/A |
 | **Verified by (name, machine, date)** | |
 <!-- Specified the required Java version, operating system, WSL (If applicable), and any additional dependencies -->
@@ -234,7 +234,7 @@ Where the code is: /src/door/DoorController.java · State: Complete
 | File System | Provides access to the local file system and its contents | /app.java | Complete |
 | Search Results | Displays the results returned by the application's search functionality | app.java | Complete |
 | Sidebar | Provides access to commonly used folders and navigation shortcuts | /app.java | Complete |
-| Error Handler | Handles errors encountered during file system operations and user interactions. | /app.java | Partially Implemented |
+| Error Handler | Handles errors encountered during file system operations and user interactions. | /app.java | Partial |
 | WSL Translator | Use user inputs to build and linux commands, and parse their output | N/A - Component dropped in favor of full java code | Not Built |
 
 State: use one of **Complete · Partial · Not built · Replaced** (the design said one thing, the code does another; explain in 3.3).
@@ -274,8 +274,8 @@ You cannot test everything and nobody expects you to. Say what you judged to be 
 
 | What could go wrong | How bad would it be | What we did about it |
 |---|---|---|
-| Working Directory did not display all files | Fails FR-01 by displaying incomplete data | Tested file and folder information against the actual contents of the selected directory. |
-| Folder navigation does not work consistently | Fails FR-02 by creating inconsistency with core functions | Tested navigation between directories and opening folders. |
+| Working Directory did not display all files | Fails FR-01 by displaying incomplete data | Tested working directory result count against the actual contents of the directory. |
+| Folder navigation does not work consistently | Fails FR-02 by creating inconsistency with core functions | Tested navigation between directories and jumping to new ones with the folder field. |
 | Search fails to return the correct results.	|	Users may be unable to locate files or folders. | Tested searches using different search terms and directory contents. |
 | The application fails when an invalid path or inaccessible directory is encountered. | The application may crash or prevent users from continuing. | Tested invalid paths and error handling where applicable. |
 
@@ -294,9 +294,9 @@ Boundary values: 14:59 · 15:00 · 15:01 · Test ID, or NONE: T4, T5; 15:01 NONE
 
 | Input | Classes the specification distinguishes | Boundary values | Test ID, or NONE |
 |---|---|---|---|
-| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path | T-01, T-02, T-03, T-04 |
-| Search query | Matching query, no-match query, empty query | Empty string, single-character query, exact match | T-05, T-06, T-07 |
-| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-08, T-09, T-10 |
+| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path |  |
+| Search query | Matching query, no-match query, empty query | Empty string, single-character query, exact match |  |
+| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-01 |
 
 ### 4.3 Test inventory and oracle sources
 
@@ -311,19 +311,25 @@ realization step 2 · Pass
 
 | ID | What it exercises | Oracle: the expected result | Source of that oracle | Result |
 |---|---|---|---|---|
-| TC-01 | Displaying file information | File information displayed in the GUI matches the actual file data. | FR-01 | |
-| TC-02 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 | |
-| TC-03 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 | |
-| TC-04 | Sidebar navigation | Sidebar displays supported drives and folder history for navigation. | FR-04 | |
-| TC-05 | Error handling | 	Errors encountered during file system operations are handled without causing unexpected application failure. | FR-05 | |
+| T-01 | Displaying correct file count | File count displayed in the GUI matches the actual file count. | FR-01 | Pass |
+| T-02 | Displaying correct file attributes | File size will match readings from dedicated tools | FR-01 | Pass |
+| T-03 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 | Pass |
+
+<!--
+Commented, because may not be able to create a full test for
+
+| T-04 | Folder navigation | Users can navigate between folders using mouse or keyboard actions. | FR-02 |  |
+| T-05 | Sidebar navigation | Sidebar displays supported drives and folder history for navigation. | FR-04 |  |
+| T-06 | Error handling | Errors encountered during file system operations are handled without causing unexpected application failure. | FR-05 | |
+-->
 
 ### 4.4 Results
 
 | | |
 |---|---|
 | **Tests written / passing / failing** |  |
-| **How the suite is run** |  |
-| **Any test that is flaky, and why** |  |
+| **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding function. |
+| **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
 | **Defects these tests actually found** |  |
 
 ### 4.5 Two numbers, not one
@@ -354,6 +360,7 @@ Candidates worth considering: design defects that the code implements faithfully
 performance and the behaviour of the system under load or with a dependency down; anything whose oracle you
 derived from your own code; and anything in 4.2 marked NONE.
 -->
+
 **(Temporary Draft..)**
 The test suite cannot guarantee that Simple File Explorer will behave correctly in every environment or for every possible file system configuration. Testing is limited to the inputs, directories, operating system environments, and scenarios covered by the available tests. Unexpected file system conditions, inaccessible directories, unusual file types, or other untested cases may still cause errors or unexpected behavior.
 
@@ -365,7 +372,6 @@ A defect you report costs you nothing. A defect the grader finds that you did no
 |---|---|---|---|
 | ID-01 | Sidebar functionality is limited to supported drives and folder history; other expected shortcuts are not fully implemented. | Users have fewer navigation shortcuts than originally intended. | The sidebar functionality was reduced in scope and not fully implemented. |
 | ID-02 | GUI error reporting is not fully implemented. | Users have fewer navigation shortcuts than originally intended. | Error handling/reporting was not completed within the project scope and time constraints. |
-
 
 ---
 
@@ -395,7 +401,7 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 | FR-01 | Accurate file information in GUI |  | app.java:286 |  | OK |
 | FR-02 | Navigate folders using mouse and keyboard |  | app.java:224 |  | OK |
 | FR-03 | Search strings in directory/file names and contents |  | app.java:145 |  | OK |
-| FR-04 | Sidebar for drives, commonly used folders, and folder history |  | app.java:64,105 |  |  |
+| FR-04 | Sidebar for drives, commonly used folders, and folder history |  | app.java:64,105 |  | OK |
 | FR-05 | Report errors in GUI |  |  |  |  |
 | FR-06 | Display images with thumbnails | N/A | N/A | N/A  | NOT IMPLEMENTED |
 | FR-07 | Create/delete/rename files | N/A | N/A | N/A | NOT IMPLEMENTED |
@@ -423,9 +429,11 @@ Three to five items. Each one: the limitation, the risk it creates, and the firs
 
 | Limitation | Risk it creates | First thing we would do next |
 |---|---|---|
-| Sidebar functionality is limited to drives and folder history. | Users may have fewer convenient navigation shortcuts than originally intended. | Expand sidebar functionality to support commonly used folders and improve navigation shortcuts. |
-| GUI error reporting is not fully implemented. | Users may not receive clear feedback when file system operations fail. | Implement user-friendly error messages for common file system errors, such as inaccessible paths and invalid directory selections. |
-| Automated testing is limited or not formally documented. | Changes could introduce regressions that may not be detected before release. | Develop a repeatable test suite covering file information, navigation, search, and error handling. |
+| Searches have no indexing | Long searches could become unstable, or otherwise take a long time each time they happen | Prototype file indexing on first run, or first search of a drive |
+| Search and folder results are unlimited | Large folders/searches may cause instability or crashes | Experiment with dynamic loading, pagination, lazy loading, or other methods of optimization |
+| GUI does not update if folder contents change | GUI will not reflect changes made to folder contents if they are made after loading the display | Experiment with live/auto updates to check for changes in current directory |
+
+
 ---
 
 ## 7 Demonstration plan
@@ -442,9 +450,9 @@ before you build your slides; they are what you are marked against.
 
 | | |
 |---|---|
-| **The end-to-end scenario we will show** | Open the application, navigate through folders, display file information, and search for a file or folder using the GUI. |
-| **Who presents which part** | |
-| **What we will show live vs. from a recording** | Demonstrate folder navigation, file information, and search live. Use a recording if a feature fails during the demonstration. |
+| **The end-to-end scenario we will show** | |
+| **Who presents which part** | George Chakiath Dani - , Austin Robson - , Yukai Ma - , |
+| **What we will show live vs. from a recording** | we will show the recording |
 | **Fallback if the live run fails** | Demonstration recordings for each segment will be made in case of live errors |
 | **Data we will use (no real personal data, no credentials)** | Example folder, filled with example files and subfolders |
 
@@ -487,6 +495,7 @@ JUnit scaffolding for T4-T6 · How the output was verified: Rewrote every oracle
 assertions were wrong and were replaced
 -->
 
+| Name | Tool and version | What for | How it was verified |
  |---|---|---|---|
 | Austin Robson | Claude | Convert P3 template to markdown | Full readthrough to verify document structure before pushing to github |
 | George Chakiath Dani | ChatGPT | Used to formulate ideas, organize initial P3 documentation, clarify report content, and reference the requirements, design decisions, and information established in P1 and P2. | Reviewed and checked the suggestions against P1 and P2 and the team's P3 report to ensure consistency and accuracy. |
@@ -497,6 +506,7 @@ assertions were wrong and were replaced
 | George Chakiath Dani | ChatGPT | Assist with completing and refining the first half of the P3 report, including Sections 1–5 | Used ChatGPT to help organize, draft, and refine available report sections, clarify project requirements, document implementation status, and align the content with the P3 template before reviewing and committing the updates to GitHub in my branch. |
 | George Chakiath Dani | ChatGPT | Complete and refine P3 report Sections 6–8 | Used ChatGPT to help organize and draft the limitations, risks, and next steps; develop the demonstration plan; and document individual contributions and supporting evidence in the P3 report. |
 | George Chakiath Dani | ChatGPT | Complete and refine Section 10 of the P3 report. | Used ChatGPT to help organize Appendix A collaboration evidence, update the contribution table, and refine evidence descriptions for prior contributions. |
+| Austin Robson | Claude | Added enter key functionality to various panels, consolidated key bound actions with helper methods | Code readthrough to verify sanity, test with running app to verify function |
 
 ---
 

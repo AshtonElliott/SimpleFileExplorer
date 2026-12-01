@@ -4,6 +4,7 @@ import javax.swing.table.DefaultTableModel;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.*;
@@ -101,6 +102,15 @@ public class app {
 
         // Get contents of working directory
         Runnable runWorkingDir = () -> {
+            
+            Path workingDir = Paths.get(folderField.getText());
+
+            // Check directory exists
+            if (!Files.isDirectory(workingDir)) {
+                status.setText("Folder not found: " + workingDir);
+                return;
+            }
+
             // Safe previous path in history
             if (folderField.getText().trim() != null && !folderField.getText().trim().isEmpty()) {
                 String currentPath = folderField.getText().trim();
@@ -118,7 +128,7 @@ public class app {
                 @Override
                 protected Void doInBackground() throws IOException {
                     // Working directory
-                    Path workingDir = Paths.get(folderField.getText());
+                    //workingDir = Paths.get(folderField.getText());
                     //System.out.println("Working directory: " + workingDir.toString());
                     //JTextField workingDirField = new JTextField(workingDir.toString(), 30);
 
@@ -145,6 +155,7 @@ public class app {
         Runnable runSearch = () -> {
             String query = searchField.getText().trim().toLowerCase();
             Path root = Paths.get(folderField.getText().trim());
+            //System.out.println("Searching for: " + query + " in " + root.toString());
 
             if (!Files.isDirectory(root)) {
                 status.setText("Folder not found: " + root);
@@ -166,7 +177,7 @@ public class app {
                             }
                             return FileVisitResult.CONTINUE;
                         }
-                        
+
                         // Checking files for matches
                         @Override
                         public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
@@ -196,6 +207,7 @@ public class app {
             }.execute();
         };
         
+        // Runnable to change to parent directory
         Runnable upDir = () -> {
             String currentPath = folderField.getText();
             File currentDir = new File(currentPath);
@@ -207,6 +219,55 @@ public class app {
                 status.setText("No parent directory.");
             }
         };
+        
+        // Backspace to go up a directory
+        bindKey(table, KeyEvent.VK_BACK_SPACE, "goUp", upDir);
+
+        // Runnable to open selected file or change directory
+        Runnable openSelected = () -> {
+            int selectedRow = table.getSelectedRow();
+            if (selectedRow >= 0) {
+                int modelRow = table.convertRowIndexToModel(selectedRow);
+                File f = new File((String) resultRows.getValueAt(modelRow, 3));
+                try {
+                    if (f.isDirectory()) {
+                        folderField.setText(f.getAbsolutePath());
+                        runWorkingDir.run();
+                    } else {
+                        Desktop.getDesktop().open(f);
+                    }
+                } catch (IOException ex) {
+                    status.setText("Could not open file: " + ex.getMessage());
+                }
+            }
+        };
+        
+        // Enter key to open files or change directories
+        bindKey(table, KeyEvent.VK_ENTER, "open", openSelected);
+
+        // Runnable to change directory to selected drive
+        Runnable openDrive = () -> {
+            String selectedDrive = drivesList.getSelectedValue();
+            if (selectedDrive != null) {
+                folderField.setText(selectedDrive);
+                runWorkingDir.run();
+            }
+        };
+
+        // Bind enter key to open selected drive
+        bindKey(drivesList,  KeyEvent.VK_ENTER, "open", openDrive);
+
+        // Runnable to change directory to selected history path
+        Runnable openHistory = () -> {
+            String selected = historyList.getSelectedValue();
+            if (selected != null) {
+                folderField.setText(selected);
+                runWorkingDir.run();
+            }
+        };
+
+        // Bind enter key to open selected history path
+        bindKey(historyList, KeyEvent.VK_ENTER, "open", openHistory);
 
         // Search button and enter key trigger search
         searchButton.addActionListener(e -> runSearch.run());
@@ -226,29 +287,35 @@ public class app {
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 // On double click
                 if (e.getClickCount() == 2 && table.getSelectedRow() >= 0) {
-                    
-                    int modelRow = table.convertRowIndexToModel(table.getSelectedRow());
-                    File f = new File((String) resultRows.getValueAt(modelRow, 3));
-                        
-                    try {
-                        // If directory, change working directory
-                        if (f.isDirectory()) {
-                            //System.out.println("Changing working directory to: " + f.getAbsolutePath());
-                            folderField.setText(f.getAbsolutePath());
-                            //workingDir = Paths.get(f.getAbsolutePath());
-                            runWorkingDir.run();
-                            //return;
-                        }
-                        // Else, open file with default application
-                        else {
-                            Desktop.getDesktop().open(f);
-                        }
-                    } catch (IOException ex) {
-                        status.setText("Could not open file: " + ex.getMessage());
-                    }
+                    openSelected.run();
                 }
             }
         });
+
+        /*
+        final String enterPressed = "enterPressed";
+        InputMap inputMap = table.getInputMap(JTable.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+        ActionMap actionMap = table.getActionMap();
+
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), enterPressed);
+        actionMap.put(enterPressed, new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                openSelected.run();
+            }
+        });
+        */
+
+        /*
+        final String backspacePressed = "backspacePressed";
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_BACK_SPACE, 0), backspacePressed);
+        actionMap.put(backspacePressed, new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                upDir.run();
+            }
+        });
+        */
 
         // Double-click a drive to change working directory to the drive root
         drivesList.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -263,6 +330,18 @@ public class app {
             }
         });
 
+        /*// Also works with enter key
+        InputMap inputMapDrives = drivesList.getInputMap(JList.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+        ActionMap actionMapDrives = drivesList.getActionMap();
+
+        inputMapDrives.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), enterPressed);
+        actionMapDrives.put(enterPressed, new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                openDrive.run();
+            }
+        });*/
+
         // Double-click a history item to change working directory to that path
         historyList.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -275,6 +354,18 @@ public class app {
                 }
             }
         });
+
+        /*// Also works with enter key
+        InputMap inputMapHistory = historyList.getInputMap(JList.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+        ActionMap actionMapHistory = historyList.getActionMap();
+
+        inputMapHistory.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), enterPressed);
+        actionMapHistory.put(enterPressed, new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                openHistory.run();
+            }
+        });*/
         
         // Run the working directory on startup
         runWorkingDir.run();
@@ -297,4 +388,16 @@ public class app {
             return new Object[] { name, null, 0L, p.toString() };
         }
     }
+
+    // Helper to bind a key to a Runnable on any component
+    private static void bindKey(JComponent c, int keyCode, String name, Runnable action) {
+    c.getInputMap(JComponent.WHEN_FOCUSED)
+     .put(KeyStroke.getKeyStroke(keyCode, 0), name);
+    c.getActionMap().put(name, new AbstractAction() {
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+            action.run();
+        }
+    });
+}
 }
