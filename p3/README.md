@@ -86,8 +86,9 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | George Chakiath Dani | Updated P3 report Section 0.4 (Changes since P2) with responses and status for the seven P2 feedback items. | Commit: eac6df8 | GitHub repository |
 | George Chakiath Dani | Updated P3 report Section 1 (Executive summary) with verified capabilities from app.java, implementation gaps, and architectural takeaways. | Commit: 700ff05 | GitHub repository |
 | Ashton Elliott | Reviewed and Merged Code branches together. | Commit 4aeadb0 | Github Repository |
-| George Chakiath Dani | Updated P3 requirements traceability for Sections 0 - 5, including requirement status and design-element mapping. | Commit: a1fe6cb | GitHub repository |
-| George Chakiath Dani | Primarily completed and refined Sections 6–8 of the P3 report, covering limitations, risks, next steps, demonstration planning, and individual contribution evidence. Also made earlier revisions to Sections 1–5. Updated `p3/README.md`. | Commit: b1df9e7 | GitHub repository |
+| George Chakiath Dani | Updated P3 requirements traceability for Sections 0 - 5, including requirement status and design-element mapping. | Commit: a1fe6cb |GitHub repository, george_branch, p3/README.md |
+| George Chakiath Dani | Primarily completed and refined Sections 6–8 of the P3 report, covering limitations, risks, next steps, demonstration planning, and individual contribution evidence. Also made earlier revisions to Sections 1–5. Updated `p3/README.md`. | Commit: b1df9e7 | GitHub repository, george_branch, p3/README.md |
+| George Chakiath Dani | Added Appendix A: Collaboration Evidence to Section 10 of p3/README.md, documenting contributions to Sections 1–8. | Commit: ca27a5e | GitHub repository, george_branch, p3/README.md |
 
 
 ### 0.3 Where your evidence lives
