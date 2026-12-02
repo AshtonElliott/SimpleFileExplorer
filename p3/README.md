@@ -442,21 +442,23 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 
 | ID | Requirement or decision | Design element | Code | Evidence | Status |
 |---|---|---|---|---|---|
-| FR-01 | The file information displayed in the GUI shall be accurate to its actual data | View Files -  | app.java:286 |  | OK |
-| FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) |  | app.java:224 |  | OK |
-| FR-03 | Users shall search for strings in directory/file names/contents |  | app.java:145 |  | OK |
-| FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar |  | app.java:64,105 |  | OK |
-| FR-05 | Errors shall be reported within the GUI |  |  |  |  |
-| FR-06 | Images shall display with thumbnails | N/A | N/A | N/A  | NOT IMPLEMENTED |
+| FR-01 | The file information displayed in the GUI shall be accurate to its actual data | File explorer | app.java:286 |  | OK |
+| FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:224 |  | OK |
+| FR-03 | Users shall search for strings in directory/file names/contents | Search | app.java:145 |  | OK |
+| FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar | Sidebar | app.java:64,105 |  | OK |
+| FR-05 | Errors shall be reported within the GUI | Error Handler |  |  | PARTIAL |
+| FR-06 | Images shall display with thumbnails | GUI | N/A | N/A | NOT IMPLEMENTED |
 | FR-07 | Users shall be able to create, delete, and rename files. | N/A | N/A | N/A | NOT IMPLEMENTED |
-| FR-08 | Users shall be able to move files from one directory to another. | File / GUI components | N/A | N/A | NOT IMPLEMENTED |
-| QR-01 | Searches must complete within 30 seconds of their initialization | | | | |
-| QR-02 | Entering new folders should load their new content within 5 minutes of their opening |  |  |  |  |
-| QR-03 | Search results shall contain 20 results before needing to scroll |  |  |  |  |
-| QR-04 | The app shall open within 5 minutes of its starting |  |  |  |  |
-| QR-05 | Errors shall be logged within 1 minute of their occurrence |  |  |  |  |
+| FR-08 | Users shall be able to move files from one directory to another. | GUI | N/A | N/A | NOT IMPLEMENTED |
+| QR-01 | Searches must complete within 30 seconds of their initialization | Search | | | |
+| QR-02 | Entering new folders should load their new content within 30 seconds of their opening | File Explorer |  |  |  |
+| QR-03 | Search results shall contain 20 results before needing to scroll | Search | N/A | N/A | NOT IMPLEMENTED |
+| QR-04 | The app shall open within 5 minutes of its starting | N/A | N/A | N/A | NOT IMPLEMENTED |
+| QR-05 | Errors shall be logged within 30 seconds of their occurrence | Error Handler |  |  |  |
 
+<!--
 Status vocabulary: **OK** (requirement, design, code and evidence agree) · **PARTIAL** (built, but not fully) · **DRIFTS** (the code does something the design did not say) · **ORPHAN** (code with no requirement behind it) · **NOT IMPLEMENTED** · **NO EVIDENCE** (it may work; nothing shows that it does)
+-->
 
 ### 5.2 Gap analysis
 
@@ -466,9 +468,12 @@ Take every row above that is not OK and say, in one line each, what it means for
 
 | ID | What the gap is | What it means for the user, and what we would do next |
 |---|---|---|
-| FR-06 | Display images with thumbnails | Files are not immediately distinguishable until reading the file extension. Future iterations could include static thumbnails for common filetypes such as text, images, pdf, etc. |
-| FR-07 | Create/delete/rename files | The app is read only, and users will not be able to modify files or the contents of folder. Future versions may add these features, but only after rigorous testing and safeguards to ensure file safety. |
-| FR-08 | Move files | Similar to above, app is read only and therefore users can't move files around. File moving may be added in future updates, but can be complicated with moving across drives, ensuring the move is completed, safely removing the file from the prior spot, etc. |
+| FR-05 | Certain errors, such as nonexistent paths, are displayable, but unexpected errors or catastrophic failures are not | Bigger errors will not be immediately noticeable to the user. Future updates may add try-catch wrapping on code that could cause errors, and displays for those errors accordingly. |
+| FR-06 | Images will NOT display with thumbnails | Files are not immediately distinguishable until reading the file extension. Future iterations could include static thumbnails for common filetypes such as text, images, pdf, etc. |
+| FR-07 | GUI CANNOT create/delete/rename files | The app is read only, and users will not be able to modify files or the contents of folder. Future versions may add these features, but only after rigorous testing and safeguards to ensure file safety. |
+| FR-08 | GUI CANNOT move files | Similar to above, app is read only and therefore users can't move files around. File moving may be added in future updates, but can be complicated with moving across drives, ensuring the move is completed, safely removing the file from the prior spot, etc. |
+| QR-03 | The GUI does NOT have hard-coded calculations to determine when to present a scroll bar. | Nothing, because the scroll panel adds scrolling depending on the amount of files and the size of the window. |
+| QR-04 | The GUI does NOT track its starting time | Users will not have an idea of the time the app took to start up. Future updates may experiment with timestamping or timing actions, with corresponding GUI displays |
 
 ---
 
@@ -574,6 +579,7 @@ assertions were wrong and were replaced
 Required only for teams whose written document was not produced in a Git repository. Per-member log plus
 version-history screenshots with names and pre-deadline timestamps.
 -->
+
 
 | Member | Date | Section written or reviewed | Where this is shown in the screenshots |
 |---|---|---|---|
