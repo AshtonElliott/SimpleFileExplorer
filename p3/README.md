@@ -120,7 +120,8 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | George Chakiath Dani | Primarily completed and refined Sections 6–8 of the P3 report, covering limitations, risks, next steps, demonstration planning, and individual contribution evidence. Also made earlier revisions to Sections 1–5. Updated `p3/README.md`. | Commit: b1df9e7 | GitHub repository, george_branch, p3/README.md |
 | George Chakiath Dani | Added Appendix A: Collaboration Evidence to Section 10 of p3/README.md, documenting contributions to Sections 1–8. | Commit: ca27a5e | GitHub repository, george_branch, p3/README.md |
 | Austin Robson | Various formatting fixes, populated requirements in necessary sections | Commit 0be30ea | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
-| Ashton Elliott | Added to Appendix B: Clean-clone build transcript and performed function test on desktop and laptop for 3.1 | Commit a2d47ec | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/
+| Ashton Elliott | Added to Appendix B: Clean-clone build transcript and performed function test on desktop and laptop for 3.1 | Commit a2d47ec | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Added error logging | Commit ce49aaa | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 
 
 ### 0.3 Where your evidence lives
@@ -149,6 +150,17 @@ One row per piece of P2 feedback you received, and what you did about it. "No ch
 
 | P2 feedback or finding | What we changed | Where to see it |
 |---|---|---|
+| The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. |  |  |
+| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. |  |  |
+| The non-trivial-step analysis lists the actor's own inputs as non-trivial. |  |  |
+| And 5.3 reports six bare passes, which cannot all be true once 5.1 contains UI objects. |  |  |
+| In section 6, QAS-01 allows ten minutes to search a folder of 1,000 files - that is not a quality target, and your own S-02 measured a competitor at 39 seconds. | 'Passing' time windows across all conditions has been reduced to 30 seconds. | 2.1 - Delivered Scope, 5.1 - Traceability Matrix |
+| 6.5 maps GUI to GUI, search to search and sidebar to sidebar, which means no architectural work happened between sections 5 and 6. |  |  |
+| Section 11 is missing entirely. | Discrepency brought to professor and corrections made in grading | p2/README.md |
+
+<!--
+Most of this is wrong/lying/"hallucinating", so I'm commenting it out for now
+
 | The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. | Review and revise the domain model to represent file-system concepts such as files, folders, permissions, and attributes rather than GUI components. | P3 report – Domain Model. |
 | The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | Review and correct the UML relationships and multiplicities to follow standard UML notation. | P3 report – Updated UML diagrams |
 | The non-trivial-step analysis lists the actor's own inputs as non-trivial. | Review the use-case analysis and distinguish meaningful system interactions from inputs provided directly by the actor. | P3 report – Use Case Analysis |
@@ -156,6 +168,7 @@ One row per piece of P2 feedback you received, and what you did about it. "No ch
 | In section 6, QAS-01 allows ten minutes to search a folder of 1,000 files - that is not a quality target, and your own S-02 measured a competitor at 39 seconds. | Review the search performance target and make it more measurable and appropriate for the expected system performance. | P3 report – Quality Attribute Scenarios |
 | 6.5 maps GUI to GUI, search to search and sidebar to sidebar, which means no architectural work happened between sections 5 and 6. | Review the architecture mapping and clarify how the design components realize the system's responsibilities. | P3 report – Architecture Mapping |
 | Section 11 is missing entirely. | Discrepency brought to professor and corrections made in grading | p2/README.md |
+-->
 
 <!--
 | P2 established the baseline architecture, requirements, design decisions, prototype evidence, and implementation for P3.| P3 builds upon the P2 design and moves the project toward its implemented and tested final version. | GitHub commits, source code, tests, and P3 documentation |
@@ -174,13 +187,6 @@ would do next. Write it after sections 3 to 6 exist, because until then you do n
 No background, no history of the team, no restating of the problem statement from P1.
 -->
 
-<!--
-| **What works end to end today** | TBD/ Work in progress - list the features that were verified successfully in the final application, including browsing, folder navigation, searching, and quick access, as applicable. |
-| **What does not work, or was not built** | TBD/ Work in progress - list known bugs, incomplete features, unsupported functionality, and features excluded from the project scope. |
-| **The single most important thing we learned** | Integrating a graphical interface with operating-system commands requires careful handling of command output, system dependencies, and the differences between the data returned by the operating system and the information displayed to the user. |
-
-Commenting this out, because placeholder text risks being mistaken as complete text.
--->
 | | |
 |---|---|
 | **What we built, in two sentences** | Simple File Explorer (SFE) is a Java-based file exploration application designed to provide users with a way to browse directories and search through a graphical interface in a short amount of time. It uses java functions to support file exploration while keeping file access read-only. |
@@ -209,7 +215,7 @@ List the requirements from your P2 baseline that the delivered system actually s
 | FR-05 | GUI error reporting | Partly - Certain errors, such as "Folder not found", will be reported in GUI status footer. Errors not specified in the code will not be caught and displayed in the footer. |
 | QR-01 | Searches must complete within 30 seconds of their initialization | Yes |
 | QR-02 | Entering new folders should load their new content within 30 seconds of their opening | Yes |
-| QR-05 | Errors shall be logged within 1 minute of their occurrence | Partly - Supported errors are logged, potential unknown errors are not |
+| QR-05 | Errors shall be logged within 30 seconds of their occurrence | Partly - Supported errors are logged, potential unknown errors are not |
 
 ### 2.2 Dropped or deferred, and why 
 
@@ -279,7 +285,9 @@ Where the code is: /src/door/DoorController.java · State: Complete
 | Logger & Error Handler | Handles errors encountered during file system operations and user interactions. | /app.java | Partial |
 | WSL Translator | Use user inputs to build and linux commands, and parse their output | N/A - Component dropped in favor of full java code | Not Built |
 
+<!--
 State: use one of **Complete · Partial · Not built · Replaced** (the design said one thing, the code does another; explain in 3.3).
+-->
 
 ### 3.3 Deviations from the approved design
 
@@ -405,7 +413,6 @@ performance and the behaviour of the system under load or with a dependency down
 derived from your own code; and anything in 4.2 marked NONE.
 -->
 
-**(Temporary Draft..)**
 The test suite cannot guarantee that Simple File Explorer will behave correctly in every environment or for every possible file system configuration. Testing is limited to the inputs, directories, operating system environments, and scenarios covered by the available tests. Unexpected file system conditions, inaccessible directories, unusual file types, or other untested cases may still cause errors or unexpected behavior.
 
 ### 4.7 Known defects and limitations
@@ -417,7 +424,7 @@ A defect you report costs you nothing. A defect the grader finds that you did no
 | ID | What is wrong | Effect on the user | Why it is still here |
 |---|---|---|---|
 | ID-01 | Sidebar functionality is limited to supported drives and folder history; other expected shortcuts are not fully implemented. | Users have fewer navigation shortcuts than originally intended. | The sidebar functionality was reduced in scope and not fully implemented. |
-| ID-02 | GUI error reporting is not fully implemented. |  |  |
+| ID-02 | GUI error reporting is not exhaustive | In case of uncaught errors or catastrophic failure, users will not be made aware through GUI status text | Current error handling is limited to possible expected interactions during normal operation, as opposed to catching any possible errors. |
 
 ---
 
@@ -445,7 +452,7 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 | ID | Requirement or decision | Design element | Code | Evidence | Status |
 |---|---|---|---|---|---|
 | FR-01 | The file information displayed in the GUI shall be accurate to its actual data | File explorer | app.java:355 | Commit 460a282 | OK |
-| FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:273 |  | OK |
+| FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:273 | Commit e86aafb | OK |
 | FR-03 | Users shall search for strings in directory/file names/contents | Search | app.java:163 | Commit b3f57cd | OK |
 | FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar | Sidebar | app.java:67,76 | Commit dda2fe6 | OK |
 | FR-05 | Errors shall be reported within the GUI | Error Handler | app.java:112 |  | PARTIAL |
@@ -456,7 +463,7 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 | QR-02 | Entering new folders should load their new content within 30 seconds of their opening | File Explorer | testing/testsetup.ps1 | cae5b35 | OK |
 | QR-03 | Search results shall contain 20 results before needing to scroll | Search | N/A | N/A | NOT IMPLEMENTED |
 | QR-04 | The app shall open within 5 minutes of its starting | N/A | N/A | N/A | NOT IMPLEMENTED |
-| QR-05 | Errors shall be logged within 30 seconds of their occurrence | Error Handler |  |  |  |
+| QR-05 | Errors shall be logged within 30 seconds of their occurrence | Error Handler | app.java:261 | ce49aaa | OK |
 
 <!--
 Status vocabulary: **OK** (requirement, design, code and evidence agree) · **PARTIAL** (built, but not fully) · **DRIFTS** (the code does something the design did not say) · **ORPHAN** (code with no requirement behind it) · **NOT IMPLEMENTED** · **NO EVIDENCE** (it may work; nothing shows that it does)
