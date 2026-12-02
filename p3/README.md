@@ -103,7 +103,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | George Chakiath Dani | Updated P3 report Section 0.4 (Changes since P2) with responses and status for the seven P2 feedback items. | Commit: eac6df8 | GitHub repository |
 | George Chakiath Dani | Updated P3 report Section 1 (Executive summary) with verified capabilities from app.java, implementation gaps, and architectural takeaways. | Commit: 700ff05 | GitHub repository |
 | Austin Robson | Updates to Section 2, 3, 5 | Commits f55f805, 44d5f08, b1b49a0 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
-| Ashton Elliott | Reviewed and Merged Code branches together. | Commit 4aeadb0 | Github Repository |
+| Ashton Elliott | Reviewed and Merged Code branches together. | Commit 4aeadb0 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Rearranged code, minor updates, began quick-access work on app.java | Commit dda2fe6 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Added drive list | Commit 2ab0298 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Added folder history sidebar | Commit a9c0a49 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
@@ -119,6 +119,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | George Chakiath Dani | Primarily completed and refined Sections 6–8 of the P3 report, covering limitations, risks, next steps, demonstration planning, and individual contribution evidence. Also made earlier revisions to Sections 1–5. Updated `p3/README.md`. | Commit: b1df9e7 | GitHub repository, george_branch, p3/README.md |
 | George Chakiath Dani | Added Appendix A: Collaboration Evidence to Section 10 of p3/README.md, documenting contributions to Sections 1–8. | Commit: ca27a5e | GitHub repository, george_branch, p3/README.md |
 | Austin Robson | Various formatting fixes, populated requirements in necessary sections | Commit 0be30ea | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Ashton Elliott | Added to Appendix B: Clean-clone build transcript and performed function test on desktop and laptop for 3.1 | Commit a2d47ec | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/
 
 
 ### 0.3 Where your evidence lives
