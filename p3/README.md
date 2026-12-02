@@ -57,8 +57,19 @@ what a grader can actually open.
 
 | Version | Date | Author | Summary of change |
 |---|---|---|---|
-| 1.9 | 11/8/2026 | Team 04 | Finalizing document sections and updated domain model |
-| 2.0 | 11/19/2026 | Team 04 | P3 markdown creation, Initial additions, Getting P3 started |
+| 1.9 | 11/8/2026 | Austin Robson | Finalizing document sections and updated domain model |
+| 2.0 | 11/19/2026 | Austin Robson | P3 markdown creation, Initial additions, Getting P3 started |
+| 2.1 | 11/20/2026 | George Chakiath Dani | Began work on Section 3 |
+| 2.2 | 11/22/2026 | Austin Robson | Added info to Section 0, 3, 4 |
+| 2.3 | 11/23/2026 | Austin Robson | Began making updates to app prototype |
+| 2.4 | 11/26/2026 | Austin Robson | Updates to Section 2, 3, 5 |
+| 2.5 | 11/26/2026 | Austin Robson | Implemented quick access sidebars, updated Section 5 |
+| 2.6 | 11/27/2026 | George Chakiath Dani | Added info to Section 1 |
+| 2.7 | 11/27/2026 | Yukai Ma | Started plans for presentation, added info to Section 5 |
+| 2.8 | 11/27/2026 | Austin Robson | Updated error handling and Section 2 |
+| 2.9 | 11/30/2026 | Austin Robson | Started working on test suite, added enter key functionality, updated README accordingly |
+| 2.10 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
+| 2.11 | 12/1/2026 | Ashton Elliott | Added test run verification |
 
 ### 0.2 Individual contribution record for P3
 
@@ -217,7 +228,7 @@ is a defect. A credential in the repository is a serious one.
 | **Run** | java app |
 | **Run the tests** | javac testapp.java; java testapp |
 | **Configuration not in the repository** | N/A |
-| **Verified by (name, machine, date)** | Austin, Windows Laptop, 12/01/26 | Ashton, Windows Laptop, 12/01/26 | Ashton, Windows Desktop, 12/01/26 |
+| **Verified by (name, machine, date)** | Ashton, Windows Desktop/Laptop, 12/01/26 |
 <!-- Specified the required Java version, operating system, WSL (If applicable), and any additional dependencies -->
 
 ### 3.2 Component inventory
@@ -482,6 +493,7 @@ Copying another member's entry with the names changed is visible and is treated 
 | Member | What I produced · where to verify it · one thing I got wrong and fixed |
 |---|---|
 | George Chakiath Dani | Assisted with completing and refining the first half of the P3 report, including Sections 1–5. Updated documentation, clarified requirements and implementation status, and revised content to better align with the P3 template. Verified in p3/README.md through commits on george_branch, subsequently merged into main. Initially left several report sections incomplete, then revisited and refined them to improve clarity and completeness. |
+| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relavent technical info to README. · Verifiable through github commit history showing code iterations and additions to README. · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
 
 ---
 
@@ -555,6 +567,42 @@ C:\Users\atown\AEC\SimpleFileExplorer>java app.java
 
 ```text
 [top two levels of the repository]
+
+root/
+├── RequirementsEvidence\
+│   ├── GREP Technical Feasibility Test\
+│   └── README.md
+├── p1
+│   └── CS3354_F2026_P1_Template.docx.pdf
+├── p2
+│   ├── Change_discussion.txt
+│   ├── Context_Diagram.jpg
+│   ├── P2 Document.pdf
+│   ├── README.md
+│   ├── component-diagram.png
+│   ├── context-diagram.png
+│   ├── deployment-diagram.png
+│   ├── domain-model.pdn
+│   ├── domain-model.png
+│   ├── possible_remake.context-diagram.png
+│   ├── possible_remake.domain-diagram.png
+│   ├── uc-01-sequence.pdn
+│   ├── uc-01-sequence.png
+│   ├── uc-02-sequence.png
+│   ├── uc-diagram-v1.png
+│   └── uc-diagram-v2.png
+├── p3
+│   └── README.md
+├── spikes
+│   ├── s-01\
+│   └── s-02\
+├── testing
+│   └── testsetup.ps1
+├── .gitignore
+├── Context_Diagram.jpg
+├── README.md
+├── app.java
+└── filedata.ps1
 ```
 
 <!--
