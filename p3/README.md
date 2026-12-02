@@ -70,6 +70,7 @@ what a grader can actually open.
 | 2.9 | 11/30/2026 | Austin Robson | Started working on test suite, added enter key functionality, updated README accordingly |
 | 2.10 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
 | 2.11 | 12/1/2026 | Ashton Elliott | Added test run verification |
+| 2.12 | 12/2/2026 | Austin Robson | Added error logging |
 
 ### 0.2 Individual contribution record for P3
 
@@ -208,6 +209,7 @@ List the requirements from your P2 baseline that the delivered system actually s
 | FR-05 | GUI error reporting | Partly - Certain errors, such as "Folder not found", will be reported in GUI status footer. Errors not specified in the code will not be caught and displayed in the footer. |
 | QR-01 | Searches must complete within 30 seconds of their initialization | Yes |
 | QR-02 | Entering new folders should load their new content within 30 seconds of their opening | Yes |
+| QR-05 | Errors shall be logged within 1 minute of their occurrence | Partly - Supported errors are logged, potential unknown errors are not |
 
 ### 2.2 Dropped or deferred, and why 
 
@@ -225,7 +227,6 @@ rest of your document untrustworthy.
 | FR-08 | Users shall be able to move files from one directory to another. | Same as above |
 | QR-03 | Search results shall contain 20 results before needing to scroll | Functionally useless requirement, scrolling depends on window size which varies with how the user adjusts it. |
 | QR-04 | The app shall open within 30 seconds of its starting | Currently untrackable by the app itself and dependent on the machine that it is run on. Instead, the code puts emphasis on simplicity and being lightweight so that it runs as smooth and quick as possible on any machine |
-| QR-05 | Errors shall be logged within 1 minute of their occurrence |  |
 
 ---
 
@@ -271,8 +272,8 @@ Where the code is: /src/door/DoorController.java · State: Complete
 | Component (from P2 section 6) | What it does | Where the code is | State |
 |---|---|---|---|
 | GUI | Provides the graphical interface through which users interact with Simple File Explorer | /app.java - bulk of the code pertains to GUI operations | Complete  |
-| File Explorer | Orchestrates desktop navigation actions, routes queries to backend sub-engines, and coordinates data flow to the UI. | /app.java | Complete |
-| File System | Provides access to the local file system and its contents | /app.java | Complete |
+| File Explorer | Walks contents of working directories, routes queries to backend operations, and coordinates data flow to the UI. | /app.java | Complete |
+| File System | Provides access to the local file system and its contents | N/A | Not Built |
 | Search | Displays the results returned by the application's search functionality | app.java | Complete |
 | Sidebar | Provides access to commonly used folders and navigation shortcuts | /app.java | Complete |
 | Logger & Error Handler | Handles errors encountered during file system operations and user interactions. | /app.java | Partial |
@@ -291,7 +292,7 @@ documentation, and it is the single most common way teams lose points on criteri
 
 | What the design said | What the code does | Why, and who decided |
 |---|---|---|
-| FR-02 - Drives, commonly used folders, and folder history shall be displayed in a sidebar | Drive shortcuts are present on the left, and folder history on the right. | "Commonly used" folders are not present, namely because the GUI currently only supports a single sidebar on the left and right; Decided by Austin |
+| FR-02 - Drives, commonly used folders, and folder history shall be displayed in a sidebar | Drive shortcuts are present on the left, and folder history on the right. | Because the GUI currently only supports a single sidebar on the left and right, "Commonly used" folders are not present, while drive shortcuts and history were split up; Decided by Austin |
 | WSL Translator - Use user inputs to build and linux commands, and parse their output | Code uses no linux commands, nearly all functionality is done in java | Java proved capable enough to handle most functionality itself; Decided by Ashton |
 
 ---
@@ -337,9 +338,9 @@ Boundary values: 14:59 · 15:00 · 15:01 · Test ID, or NONE: T4, T5; 15:01 NONE
 
 | Input | Classes the specification distinguishes | Boundary values | Test ID, or NONE |
 |---|---|---|---|
-| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path |  |
-| Search query | Matching query, no-match query, empty query | Empty string, single-character query, exact match |  |
-| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-01 |
+| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path | NONE |
+| Search query | Matching query, no-match query, empty query | Empty string, single-character query, no-match query, exact match | T-03 |
+| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-01, T-02 |
 
 ### 4.3 Test inventory and oracle sources
 
@@ -370,10 +371,10 @@ Commented, because may not be able to create a full test for
 
 | | |
 |---|---|
-| **Tests written / passing / failing** |  |
+| **Tests written / passing / failing** | 3 / 3 / 0 |
 | **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding function. |
 | **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
-| **Defects these tests actually found** |  |
+| **Defects these tests actually found** | Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. |
 
 ### 4.5 Two numbers, not one
 
@@ -416,7 +417,7 @@ A defect you report costs you nothing. A defect the grader finds that you did no
 | ID | What is wrong | Effect on the user | Why it is still here |
 |---|---|---|---|
 | ID-01 | Sidebar functionality is limited to supported drives and folder history; other expected shortcuts are not fully implemented. | Users have fewer navigation shortcuts than originally intended. | The sidebar functionality was reduced in scope and not fully implemented. |
-| ID-02 | GUI error reporting is not fully implemented. | Users have fewer navigation shortcuts than originally intended. | Error handling/reporting was not completed within the project scope and time constraints. |
+| ID-02 | GUI error reporting is not fully implemented. |  |  |
 
 ---
 
@@ -443,16 +444,16 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 
 | ID | Requirement or decision | Design element | Code | Evidence | Status |
 |---|---|---|---|---|---|
-| FR-01 | The file information displayed in the GUI shall be accurate to its actual data | File explorer | app.java:286 |  | OK |
-| FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:224 |  | OK |
-| FR-03 | Users shall search for strings in directory/file names/contents | Search | app.java:145 |  | OK |
-| FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar | Sidebar | app.java:64,105 |  | OK |
-| FR-05 | Errors shall be reported within the GUI | Error Handler |  |  | PARTIAL |
+| FR-01 | The file information displayed in the GUI shall be accurate to its actual data | File explorer | app.java:355 | Commit 460a282 | OK |
+| FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:273 |  | OK |
+| FR-03 | Users shall search for strings in directory/file names/contents | Search | app.java:163 | Commit b3f57cd | OK |
+| FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar | Sidebar | app.java:67,76 | Commit dda2fe6 | OK |
+| FR-05 | Errors shall be reported within the GUI | Error Handler | app.java:112 |  | PARTIAL |
 | FR-06 | Images shall display with thumbnails | GUI | N/A | N/A | NOT IMPLEMENTED |
 | FR-07 | Users shall be able to create, delete, and rename files. | N/A | N/A | N/A | NOT IMPLEMENTED |
 | FR-08 | Users shall be able to move files from one directory to another. | GUI | N/A | N/A | NOT IMPLEMENTED |
-| QR-01 | Searches must complete within 30 seconds of their initialization | Search | | | |
-| QR-02 | Entering new folders should load their new content within 30 seconds of their opening | File Explorer |  |  |  |
+| QR-01 | Searches must complete within 30 seconds of their initialization | Search | testing/testsetup.ps1 | cae5b35 | OK |
+| QR-02 | Entering new folders should load their new content within 30 seconds of their opening | File Explorer | testing/testsetup.ps1 | cae5b35 | OK |
 | QR-03 | Search results shall contain 20 results before needing to scroll | Search | N/A | N/A | NOT IMPLEMENTED |
 | QR-04 | The app shall open within 5 minutes of its starting | N/A | N/A | N/A | NOT IMPLEMENTED |
 | QR-05 | Errors shall be logged within 30 seconds of their occurrence | Error Handler |  |  |  |

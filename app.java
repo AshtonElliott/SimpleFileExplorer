@@ -6,6 +6,8 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
@@ -107,6 +109,12 @@ public class app {
 
             // Check directory exists
             if (!Files.isDirectory(workingDir)) {
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
+                    writer.write(new Date() + " - Folder not found: " + workingDir + "\n");
+                } catch (IOException logEx) {
+                    // If logging fails, print to console
+                    System.err.println("Could not write to log file: " + logEx.getMessage());
+                }
                 status.setText("Folder not found: " + workingDir);
                 return;
             }
@@ -154,10 +162,23 @@ public class app {
         // Searching
         Runnable runSearch = () -> {
             String query = searchField.getText().trim().toLowerCase();
+
+            // Check if query is empty
+            if (query.isEmpty()) {
+                status.setText("Search query is empty.");
+                return;
+            }
+
             Path root = Paths.get(folderField.getText().trim());
             //System.out.println("Searching for: " + query + " in " + root.toString());
 
             if (!Files.isDirectory(root)) {
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
+                    writer.write(new Date() + " - Folder not found: " + root + "\n");
+                } catch (IOException logEx) {
+                    // If logging fails, print to console
+                    System.err.println("Could not write to log file: " + logEx.getMessage());
+                }
                 status.setText("Folder not found: " + root);
                 return;
             }
@@ -237,6 +258,12 @@ public class app {
                         Desktop.getDesktop().open(f);
                     }
                 } catch (IOException ex) {
+                    try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
+                        writer.write(new Date() + " - Could not open file: " + f.getAbsolutePath() + " - " + ex.getMessage() + "\n");
+                    } catch (IOException logEx) {
+                        // If logging fails, print to console
+                        System.err.println("Could not write to log file: " + logEx.getMessage());
+                    }
                     status.setText("Could not open file: " + ex.getMessage());
                 }
             }
@@ -292,31 +319,6 @@ public class app {
             }
         });
 
-        /*
-        final String enterPressed = "enterPressed";
-        InputMap inputMap = table.getInputMap(JTable.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
-        ActionMap actionMap = table.getActionMap();
-
-        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), enterPressed);
-        actionMap.put(enterPressed, new AbstractAction() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                openSelected.run();
-            }
-        });
-        */
-
-        /*
-        final String backspacePressed = "backspacePressed";
-        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_BACK_SPACE, 0), backspacePressed);
-        actionMap.put(backspacePressed, new AbstractAction() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                upDir.run();
-            }
-        });
-        */
-
         // Double-click a drive to change working directory to the drive root
         drivesList.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -329,18 +331,6 @@ public class app {
                 }
             }
         });
-
-        /*// Also works with enter key
-        InputMap inputMapDrives = drivesList.getInputMap(JList.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
-        ActionMap actionMapDrives = drivesList.getActionMap();
-
-        inputMapDrives.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), enterPressed);
-        actionMapDrives.put(enterPressed, new AbstractAction() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                openDrive.run();
-            }
-        });*/
 
         // Double-click a history item to change working directory to that path
         historyList.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -355,18 +345,6 @@ public class app {
             }
         });
 
-        /*// Also works with enter key
-        InputMap inputMapHistory = historyList.getInputMap(JList.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
-        ActionMap actionMapHistory = historyList.getActionMap();
-
-        inputMapHistory.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), enterPressed);
-        actionMapHistory.put(enterPressed, new AbstractAction() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                openHistory.run();
-            }
-        });*/
-        
         // Run the working directory on startup
         runWorkingDir.run();
 
@@ -385,6 +363,12 @@ public class app {
                 p.toString()
             };
         } catch (IOException e) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
+                writer.write(new Date() + " - Could not read attributes for: " + p.toString() + " - " + e.getMessage() + "\n");
+            } catch (IOException logEx) {
+                // If logging fails, print to console
+                System.err.println("Could not write to log file: " + logEx.getMessage());
+            }
             return new Object[] { name, null, 0L, p.toString() };
         }
     }
