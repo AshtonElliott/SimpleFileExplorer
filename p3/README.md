@@ -141,7 +141,9 @@ section. Documented edits are treated like commits and documented review comment
 
 ### 0.4 Changes since P2
 
+<!--
 One row per piece of P2 feedback you received, and what you did about it. "No change, and here is why" is an acceptable and often correct answer.
+-->
 
 | P2 feedback or finding | What we changed | Where to see it |
 |---|---|---|
@@ -192,7 +194,9 @@ Commenting this out, because placeholder text risks being mistaken as complete t
 
 ### 2.1 Delivered scope
 
+<!--
 List the requirements from your P2 baseline that the delivered system actually satisfies. Use your own requirement identifiers.
+-->
 
 | Req ID | Requirement, in one line | Delivered? (Yes / Partly / No) |
 |---|---|---|
@@ -252,7 +256,9 @@ is a defect. A credential in the repository is a serious one.
 
 ### 3.2 Component inventory
 
+<!--
 One row per component from your P2 component view. If a P2 component has no code behind it, say so here rather than letting the traceability matrix discover it in section 5.
+-->
 
 <!--
 EXAMPLE (delete): Component: (from P2 section 6) · What it does: Decides whether a tap opens the door ·
@@ -304,7 +310,9 @@ construction, including where the implementation is wrong.
 
 ### 4.1 What we chose to test, and why
 
+<!--
 You cannot test everything and nobody expects you to. Say what you judged to be risky, and test that. Three or four rows.
+-->
 
 | What could go wrong | How bad would it be | What we did about it |
 |---|---|---|
@@ -400,7 +408,9 @@ The test suite cannot guarantee that Simple File Explorer will behave correctly 
 
 ### 4.7 Known defects and limitations
 
+<!--
 A defect you report costs you nothing. A defect the grader finds that you did not report costs you twice: once on this criterion and once on criterion 3.
+-->
 
 | ID | What is wrong | Effect on the user | Why it is still here |
 |---|---|---|---|
@@ -450,7 +460,9 @@ Status vocabulary: **OK** (requirement, design, code and evidence agree) · **PA
 
 ### 5.2 Gap analysis
 
+<!--
 Take every row above that is not OK and say, in one line each, what it means for the delivered system. This is where the matrix stops being a table and becomes an argument.
+-->
 
 | ID | What the gap is | What it means for the user, and what we would do next |
 |---|---|---|
@@ -464,7 +476,9 @@ Take every row above that is not OK and say, in one line each, what it means for
 
 <!-- Rubric criterion: Traceability, documentation, report, and limitations · 18 points · budget: 1/2 to 1 page -->
 
+<!--
 Three to five items. Each one: the limitation, the risk it creates, and the first thing you would do about it with another two weeks.
+-->
 
 | Limitation | Risk it creates | First thing we would do next |
 |---|---|---|
