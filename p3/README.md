@@ -217,7 +217,7 @@ is a defect. A credential in the repository is a serious one.
 | **Run** | java app |
 | **Run the tests** | javac testapp.java; java testapp |
 | **Configuration not in the repository** | N/A |
-| **Verified by (name, machine, date)** | Austin, Windows Laptop, 12/01/26 |
+| **Verified by (name, machine, date)** | Austin, Windows Laptop, 12/01/26 | Ashton, Windows Laptop, 12/01/26 | Ashton, Windows Desktop, 12/01/26 |
 <!-- Specified the required Java version, operating system, WSL (If applicable), and any additional dependencies -->
 
 ### 3.2 Component inventory
@@ -544,7 +544,9 @@ failure you then fixed is more credible than one without.
 -->
 
 ```text
-[terminal session]
+C:\Users\atown\AEC\SimpleFileExplorer>javac app.java
+
+C:\Users\atown\AEC\SimpleFileExplorer>java app.java
 ```
 
 ### Appendix C: Repository map
