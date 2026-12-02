@@ -41,8 +41,8 @@ Late work is not accepted -->
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | p3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
-| **Document version** | 2.0 |
-| **Date** | |
+| **Document version** | 2.11 |
+| **Date** | 12/1/2026 |
 
 ---
 
@@ -89,17 +89,36 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 
 | Team member | What this person produced for P3 (name the sections and files) | Evidence | Verifiable at |
 |---|---|---|---|
-| | | | |
+| Austin Robson | Converted P3 template to markdown | Commit b085da8 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Ashton Elliott | created .gitignore file and removed .class files in repo | Commits b63435a and 9251bbe | Main Repo Page |
 | George Chakiath Dani | Added initial P3 report content, including the revision history, contribution record, and initial final-scope documentation (Section 0 to Section 2) | Commit: 9732787 | GitHub repository  |
 | George Chakiath Dani | Added initial content for Section 3, including build and run documentation with place holders for future changes, the component inventory, and deviations from the approved P2 design | Commit: 8b63e1c | GitHub repository |
+| Austin Robson | Added Section 0 info, Added Section 3 and 4 info where possible, cleaned up placeholder text | Commits a1a891b, 8d8668c | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | George Chakiath Dani | Drafted initial P3 report content for Sections 4 (Testing and Quality Evidence) and 5 (End-to-End Traceability), including test-risk analysis, input partitions and boundaries, testing/coverage placeholders, limitations, known defects, requirement traceability, and gap analysis. | Commit: c4a4b6e | GitHub repository |
+| Austin Robson | Started work on app working-directory display | Commit 1e7f2cc | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Double clicking folders changes directory | Commit 029756a | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Up button goes up to parent directory | Commit 9817a44 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Restore search functionality | Commit b3f57cd | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Remade display with tables to include file attributes | Commit 460a282 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | George Chakiath Dani | Updated P3 report Section 0.4 (Changes since P2) with responses and status for the seven P2 feedback items. | Commit: eac6df8 | GitHub repository |
 | George Chakiath Dani | Updated P3 report Section 1 (Executive summary) with verified capabilities from app.java, implementation gaps, and architectural takeaways. | Commit: 700ff05 | GitHub repository |
+| Austin Robson | Updates to Section 2, 3, 5 | Commits f55f805, 44d5f08, b1b49a0 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Ashton Elliott | Reviewed and Merged Code branches together. | Commit 4aeadb0 | Github Repository |
+| Austin Robson | Rearranged code, minor updates, began quick-access work on app.java | Commit dda2fe6 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Added drive list | Commit 2ab0298 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Added folder history sidebar | Commit a9c0a49 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Updated section 5 | Commits 20f0f9e, 2cdb351 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Merge branch 'main' of https://github.com/AshtonElliott/SimpleFileExplorer | Commit c62bb74 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | George Chakiath Dani | Updated P3 requirements traceability for Sections 0 - 5, including requirement status and design-element mapping. | Commit: a1fe6cb |GitHub repository, george_branch, p3/README.md |
+| Austin Robson | Fixed formatting errors, rewrote text in Section 6 | Commit 0faa514 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Minor edits to error status handling, updating README to reflect | Commit 19a8ca7 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Began work on T-01, corresponding updates made to P3 README | Commit b6ab819 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Updated T-01, started T-02, updated P3 README | Commit ab9c53b | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Consolidated testing scripts | Commit cae5b35 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Added enter key functionality to GUI, updated P3 README accordingly | commit e86aafb | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | George Chakiath Dani | Primarily completed and refined Sections 6–8 of the P3 report, covering limitations, risks, next steps, demonstration planning, and individual contribution evidence. Also made earlier revisions to Sections 1–5. Updated `p3/README.md`. | Commit: b1df9e7 | GitHub repository, george_branch, p3/README.md |
 | George Chakiath Dani | Added Appendix A: Collaboration Evidence to Section 10 of p3/README.md, documenting contributions to Sections 1–8. | Commit: ca27a5e | GitHub repository, george_branch, p3/README.md |
+| Austin Robson | Various formatting fixes, populated requirements in necessary sections | Commit 0be30ea | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 
 
 ### 0.3 Where your evidence lives
