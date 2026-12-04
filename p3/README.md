@@ -67,10 +67,11 @@ what a grader can actually open.
 | 2.6 | 11/27/2026 | George Chakiath Dani | Added info to Section 1 |
 | 2.7 | 11/27/2026 | Yukai Ma | Started plans for presentation, added info to Section 5 |
 | 2.8 | 11/27/2026 | Austin Robson | Updated error handling and Section 2 |
-| 2.9 | 11/30/2026 | Austin Robson | Started working on test suite, added enter key functionality, updated README accordingly |
-| 2.10 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
-| 2.11 | 12/1/2026 | Ashton Elliott | Added test run verification |
-| 2.12 | 12/2/2026 | Austin Robson | Added error logging |
+| 2.9 | 11/27/2026 | Yuykai Ma | Update to Section 6 |
+| 2.10 | 11/30/2026 | Austin Robson | Started working on test suite, added enter key functionality, updated README accordingly |
+| 2.11 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
+| 2.12 | 12/1/2026 | Ashton Elliott | Added test run verification |
+| 2.13 | 12/2/2026 | Austin Robson | Added error logging |
 
 ### 0.2 Individual contribution record for P3
 
@@ -110,6 +111,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Austin Robson | Added folder history sidebar | Commit a9c0a49 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Updated section 5 | Commits 20f0f9e, 2cdb351 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Merge branch 'main' of https://github.com/AshtonElliott/SimpleFileExplorer | Commit c62bb74 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Yukai Ma | Update Section 6 | merge pull request #11 aa197feb019961e48be4ce0326eb12654aa91f28| https://github.com/AshtonElliott/SimpleFileExplorer/commit/aa197feb019961e48be4ce0326eb12654aa91f28 |
 | George Chakiath Dani | Updated P3 requirements traceability for Sections 0 - 5, including requirement status and design-element mapping. | Commit: a1fe6cb |[GitHub repository](https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/), george_branch, p3/README.md |
 | Austin Robson | Fixed formatting errors, rewrote text in Section 6 | Commit 0faa514 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Minor edits to error status handling, updating README to reflect | Commit 19a8ca7 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
@@ -346,9 +348,10 @@ Boundary values: 14:59 · 15:00 · 15:01 · Test ID, or NONE: T4, T5; 15:01 NONE
 
 | Input | Classes the specification distinguishes | Boundary values | Test ID, or NONE |
 |---|---|---|---|
-| File/folder path | Valid path, nonexistent path, inaccessible path, empty path | Root directory, empty path, invalid path | NONE |
-| Search query | Matching query, no-match query, empty query | Empty string, single-character query, no-match query, exact match | T-03 |
-| Directory contents | Empty directory, directory with files, directory with subfolders | Empty directory, one file, multiple files/folders | T-01, T-02 |
+| Given file/folder path and search | Valid path, nonexistent path, inaccessible path, empty path, two path in same line | Root directory, empty path, Randome path(nonexistent path), C:\Documents and Settings(inaccessible), two valid path in one line | T-01(valid path), T-02(nonexistent path), T-03(inaccessible path), T-04(empty path), T-11(two path in same line) |
+| Search query | Matching query, no-match query, empty query | Empty string, single-character query, no-match query, exact match | T-05(matching query), T-06(no-match query), T-07(empty query) |
+| Directory contents | Empty directory, directory with only files, directory with subfolders | Empty directory, one file, multiple files/folders | T-08(Empty directory), T-09/test with T-01(directory with files), T-10/test with T-01(directory with subfolders) |
+| Do several searches | path search history, query search history | search only use path 5 times, search only use query 5 times, search using "path, query, path..." 5 times|T-12|
 
 ### 4.3 Test inventory and oracle sources
 
@@ -363,10 +366,16 @@ realization step 2 · Pass
 
 | ID | What it exercises | Oracle: the expected result | Source of that oracle | Result |
 |---|---|---|---|---|
-| T-01 | Displaying correct file count | File count displayed in the GUI matches the actual file count. | FR-01 | Pass |
-| T-02 | Displaying correct file attributes | File size will match readings from dedicated tools | FR-01 | Pass |
-| T-03 | Searching for files and folders | Search returns the appropriate matching files and folders for the entered query. | FR-03 | Pass |
-
+| T-01/T-09/T-10 | Given valid path search(File/Folder) | File/Folder count displayed in the GUI matches the actual file count. | FR-01 | Match the oracle, Pass |
+| T-02 | Given nonexistent path search | Show the message: Folder not found | FR-01 | Match the oracle, Pass |
+| T-03 | Given inaccessible path search | Show no file and information | FR-01 | Match the oracle, Pass |
+| T-04 | Given empty path search | Current display does not change, no search is done | FR-01 | Jump back and display the folder that has the app.java file |
+| T-05 | Search matching query | Display all files in the current folder whose file names contain the query | FR-03 | Match the oracle, Pass |
+| T-06 | Search no-match query | No result found | FR-03 | Match the oracle, Pass |
+| T-07 | Search empty query | Current display does not change, show search query is empty | FR-03 | Match the oracle, Pass |
+| T-08 | Switch to an empty directory | No result found | FR-01 | Match the oracle, Pass |
+| T-11 | Given two valid path in same line and search | current display does not change and show invalid input | FR-01 | Current display doesn't change, but a bug is detected in powershell |
+| T-12 | Search history shows the latest search using path/query/path and query | the right sidebar shows the latest search keywords | FR-04 | Match the oracle, Pass |
 <!--
 Commented, because may not be able to create a full test for
 
@@ -379,7 +388,7 @@ Commented, because may not be able to create a full test for
 
 | | |
 |---|---|
-| **Tests written / passing / failing** | 3 / 3 / 0 |
+| **Tests written / passing / failing** | 12 / 10 / 2 |
 | **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding function. |
 | **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
 | **Defects these tests actually found** | Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. |
