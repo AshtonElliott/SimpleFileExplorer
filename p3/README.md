@@ -39,7 +39,7 @@ Late work is not accepted -->
 | **Team number and section** | Team 4, Section .010 |
 | **Team members (name · net ID)** | George Chakiath Dani * gnc230001; Austin Robson * axr230166; Yukai Ma * dal833810 |
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
-| **Release tag or final commit hash** | p3 |
+| **Release tag or final commit hash** | P3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
 | **Document version** | 2.11 |
 | **Date** | 12/1/2026 |
