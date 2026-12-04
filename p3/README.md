@@ -72,6 +72,7 @@ what a grader can actually open.
 | 2.11 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
 | 2.12 | 12/1/2026 | Ashton Elliott | Added test run verification |
 | 2.13 | 12/2/2026 | Austin Robson | Added error logging |
+| 2.14 | 12/4/2026 | Yukai Ma | Updates Section 4.2, 4.3 |
 
 ### 0.2 Individual contribution record for P3
 
@@ -124,6 +125,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Austin Robson | Various formatting fixes, populated requirements in necessary sections | Commit 0be30ea | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Ashton Elliott | Added to Appendix B: Clean-clone build transcript and performed function test on desktop and laptop for 3.1 | Commit a2d47ec | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Added error logging | Commit ce49aaa | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Yukai Ma | Update Section 4.2, 4.3 | Commit 722bcddc039698a37761e37675321007c58323bf | https://github.com/AshtonElliott/SimpleFileExplorer/commit/722bcddc039698a37761e37675321007c58323bf |
 
 
 ### 0.3 Where your evidence lives
