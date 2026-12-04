@@ -67,10 +67,11 @@ what a grader can actually open.
 | 2.6 | 11/27/2026 | George Chakiath Dani | Added info to Section 1 |
 | 2.7 | 11/27/2026 | Yukai Ma | Started plans for presentation, added info to Section 5 |
 | 2.8 | 11/27/2026 | Austin Robson | Updated error handling and Section 2 |
-| 2.9 | 11/30/2026 | Austin Robson | Started working on test suite, added enter key functionality, updated README accordingly |
-| 2.10 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
-| 2.11 | 12/1/2026 | Ashton Elliott | Added test run verification |
-| 2.12 | 12/2/2026 | Austin Robson | Added error logging |
+| 2.9 | 11/27/2026 | Yuykai Ma | Update to Section 6 |
+| 2.10 | 11/30/2026 | Austin Robson | Started working on test suite, added enter key functionality, updated README accordingly |
+| 2.11 | 12/1/2026 | George Chakiath Dani | Updated sections 6-8 |
+| 2.12 | 12/1/2026 | Ashton Elliott | Added test run verification |
+| 2.13 | 12/2/2026 | Austin Robson | Added error logging |
 
 ### 0.2 Individual contribution record for P3
 
@@ -110,6 +111,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Austin Robson | Added folder history sidebar | Commit a9c0a49 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Updated section 5 | Commits 20f0f9e, 2cdb351 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Merge branch 'main' of https://github.com/AshtonElliott/SimpleFileExplorer | Commit c62bb74 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Yukai Ma | Update Section 6 | merge pull request #11 aa197feb019961e48be4ce0326eb12654aa91f28| https://github.com/AshtonElliott/SimpleFileExplorer/commit/aa197feb019961e48be4ce0326eb12654aa91f28 |
 | George Chakiath Dani | Updated P3 requirements traceability for Sections 0 - 5, including requirement status and design-element mapping. | Commit: a1fe6cb |[GitHub repository](https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/), george_branch, p3/README.md |
 | Austin Robson | Fixed formatting errors, rewrote text in Section 6 | Commit 0faa514 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Minor edits to error status handling, updating README to reflect | Commit 19a8ca7 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
