@@ -41,7 +41,7 @@ Late work is not accepted -->
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | P3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
-| **Document version** | 2.11 |
+| **Document version** | 2.15 |
 | **Date** | 12/1/2026 |
 
 ---
@@ -73,6 +73,7 @@ what a grader can actually open.
 | 2.12 | 12/1/2026 | Ashton Elliott | Added test run verification |
 | 2.13 | 12/2/2026 | Austin Robson | Added error logging |
 | 2.14 | 12/4/2026 | Yukai Ma | Updates Section 4.2, 4.3 |
+| 2.15 | 12/7/2026 | Austin Robson | Updated app to restore folder field upon invalid path |
 
 ### 0.2 Individual contribution record for P3
 
@@ -370,13 +371,13 @@ realization step 2 · Pass
 | T-01 | Correct file count, valid path | File/Folder count displayed in the GUI matches the actual file count. | FR-01 | Pass |
 | T-02 | Correct file attributes, valid path | File size will match readings from powershell commands | FR-01 | Pass |
 | T-03 | Keyword search, valid path | Search returns the appropriate matching files and folders for the entered query. | FR-03 | Pass |
-| T-04 | Keyword search, nonexistent path | Show the message: Folder not found | FR-03 | Pass |
+| T-04 | Keyword search, nonexistent path | Show status "Folder not found" | FR-03 | Pass |
 | T-05 | Keyword search, inaccessible path | Show no file and information | FR-03 | Pass |
-| T-06 | Keyword search, empty path | Current display does not change, no search is done | FR-03 | Fail - GUI  |
+| T-06 | Keyword search, empty path | Show status "Empty path", no search is done | FR-03 | Pass  |
 | T-07 | No-match search, valid path | No result found | FR-03 | Pass |
 | T-08 | Empty search, valid path | Current display does not change, show search query is empty | FR-03 | Pass |
-| T-09 | Go to empty path | No result found | FR-02 | Fail - app defaults to working directory that the app was run in |
-| T-10 | Given two valid path in same line and search | current display does not change and show invalid input | FR-01 | Fail - Current display doesn't change, but a bug is detected in powershell |
+| T-09 | Go to empty path | Status "Empty path" | FR-02 | Pass |
+| T-10 | Given two valid path in same line and search | current display does not change and show invalid input | FR-01 | Pass |
 
 <!--
 Commented, because may not be able to create a full test for
@@ -390,10 +391,10 @@ Commented, because may not be able to create a full test for
 
 | | |
 |---|---|
-| **Tests written / passing / failing** | 10 / 8 / 2 |
-| **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding function. |
+| **Tests written / passing / failing** | 10 / 10 / 0 |
+| **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding tests. |
 | **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
-| **Defects these tests actually found** | (1) Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. (2) Using the "Go" button on empty paths creates issues with navigation on the top bar. Error is reported in status bar, but repopulating the folder field is currently not implemented. (3) Adding multiple paths into the same search bar creates silent errors upon pressing any navigation buttons. |
+| **Defects these tests actually found** | (1) Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. (2) Using the "Go" button on empty paths creates issues with navigation on the top bar. Error is reported in status bar, but repopulating the folder field was currently not initially implemented. (3) Adding multiple paths into the same search bar creates silent errors upon pressing any navigation buttons. This was patched with folder field restoration in a later update. |
 
 ### 4.5 Two numbers, not one
 
@@ -555,7 +556,7 @@ Copying another member's entry with the names changed is visible and is treated 
 | Member | What I produced · where to verify it · one thing I got wrong and fixed |
 |---|---|
 | George Chakiath Dani | Assisted with completing and refining the first half of the P3 report, including Sections 1–5. Updated documentation, clarified requirements and implementation status, and revised content to better align with the P3 template. Verified in p3/README.md through commits on george_branch, subsequently merged into main. Initially left several report sections incomplete, then revisited and refined them to improve clarity and completeness. |
-| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relavent technical info to README. · Verifiable through github commit history showing code iterations and additions to README. · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
+| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relavent technical info to README · Verifiable through github commit history showing code iterations and additions to README · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
 | Yukai Ma | Do the test part in Sections 4.2 and 4.3, come out the oracle, and do the test. Also, generate the limitations and risks in Section 6. One thing I got wrong is that I thought the current app.java didn’t match our design, so I asked AI to build a new program according to the design diagrams. But the final result was rejected by teammates because, after our team discussion, my version of SFE was too complex; although it matched the designed structure and partition, it also included a lot of code that was outside our design. So I deleted my version of the code and didn’t merge it into main. Next time, I will be involved in coding earlier so I can have time to adjust the code and help the team to generate a better product. |
 
 ---
@@ -592,6 +593,7 @@ assertions were wrong and were replaced
 | George Chakiath Dani | ChatGPT | Complete and refine Section 10 of the P3 report. | Used ChatGPT to help organize Appendix A collaboration evidence, update the contribution table, and refine evidence descriptions for prior contributions. |
 | Austin Robson | Claude | Added enter key functionality to various panels, consolidated key bound actions with helper methods | Code readthrough to verify sanity, test with running app to verify function |
 | Yukai Ma | Claude | Asking AI to help me generate the test | Get inaccessible paths to test, also asking AI to help find more possible specification distinguishes.|
+| Austin Robson | Claude | Find solution to restoring folder path when invalid path is entered in folder field | Read solution carefully, read through implementation, test in running app |
 
 ---
 

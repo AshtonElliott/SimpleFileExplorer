@@ -102,30 +102,53 @@ public class app {
         frame.add(new JScrollPane(drivesList), BorderLayout.WEST);
         frame.add(new JScrollPane(historyList), BorderLayout.EAST);
 
+        // Remember the last folder that loaded successfully
+        final String[] lastValidPath = { folderField.getText().trim() };
+
+        // Put the last good path back into the folder field
+        Runnable restoreLastPath = () -> folderField.setText(lastValidPath[0]);
+
         // Get contents of working directory
         Runnable runWorkingDir = () -> {
             
-            Path workingDir = Paths.get(folderField.getText());
+            String pathText = folderField.getText().trim();
+
+            // Check folder field for issues, because doing it in workingDir declaration proved difficult
+            if (pathText.isEmpty()) {
+                logError("Empty path");
+                status.setText("Empty path. Please enter or select a valid folder path.");
+                restoreLastPath.run();
+                return;
+            }
+
+            String folderPath = pathText.substring(pathText.indexOf(':') + 1).trim(); // Get the path after the drive letter
+
+            // Check for invalid characters in the path
+            //System.out.println("Folder path: " + folderPath);
+            if (folderPath.contains(":") || folderPath.contains("*") || folderPath.contains("?") || folderPath.contains("\"") || folderPath.contains("<") || folderPath.contains(">") || folderPath.contains("|")) {
+                logError("Invalid path: " + pathText);
+                status.setText("Invalid path. Please enter or select a valid folder path.");
+                restoreLastPath.run();
+                return;
+            }
+
+            Path workingDir = Paths.get(pathText);
 
             // Check directory exists
             if (!Files.isDirectory(workingDir)) {
-                try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
-                    writer.write(new Date() + " - Folder not found: " + workingDir + "\n");
-                } catch (IOException logEx) {
-                    // If logging fails, print to console
-                    System.err.println("Could not write to log file: " + logEx.getMessage());
-                }
+                logError("Folder not found: " + workingDir);
                 status.setText("Folder not found: " + workingDir);
+                restoreLastPath.run();
                 return;
             }
 
             // Safe previous path in history
-            if (folderField.getText().trim() != null && !folderField.getText().trim().isEmpty()) {
-                String currentPath = folderField.getText().trim();
-                if (!history.contains(currentPath)) {
-                    history.addElement(currentPath);
+            //if (pathText != null && !pathText.isEmpty()) {
+                lastValidPath[0] = pathText;
+                if (!history.contains(pathText)) {
+                    history.addElement(pathText);
                 }
-            }
+            //}
 
             //Path root = Paths.get(folderField.getText().trim());
             resultRows.setRowCount(0); // Clear previous results
@@ -172,14 +195,17 @@ public class app {
             Path root = Paths.get(folderField.getText().trim());
             //System.out.println("Searching for: " + query + " in " + root.toString());
 
+            if (root.toString().trim().isEmpty()) {
+                logError("Empty path");
+                status.setText("Empty path. Please enter or select a valid folder path.");
+                restoreLastPath.run();
+                return;
+            }
+
             if (!Files.isDirectory(root)) {
-                try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
-                    writer.write(new Date() + " - Folder not found: " + root + "\n");
-                } catch (IOException logEx) {
-                    // If logging fails, print to console
-                    System.err.println("Could not write to log file: " + logEx.getMessage());
-                }
+                logError("Folder not found: " + root);
                 status.setText("Folder not found: " + root);
+                restoreLastPath.run();
                 return;
             }
             resultRows.setRowCount(0); // Clear previous results
@@ -258,12 +284,7 @@ public class app {
                         Desktop.getDesktop().open(f);
                     }
                 } catch (IOException ex) {
-                    try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
-                        writer.write(new Date() + " - Could not open file: " + f.getAbsolutePath() + " - " + ex.getMessage() + "\n");
-                    } catch (IOException logEx) {
-                        // If logging fails, print to console
-                        System.err.println("Could not write to log file: " + logEx.getMessage());
-                    }
+                    logError("Could not open file: " + f.getAbsolutePath() + " - " + ex.getMessage());
                     status.setText("Could not open file: " + ex.getMessage());
                 }
             }
@@ -363,25 +384,29 @@ public class app {
                 p.toString()
             };
         } catch (IOException e) {
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
-                writer.write(new Date() + " - Could not read attributes for: " + p.toString() + " - " + e.getMessage() + "\n");
-            } catch (IOException logEx) {
-                // If logging fails, print to console
-                System.err.println("Could not write to log file: " + logEx.getMessage());
-            }
+            logError("Could not read attributes for: " + p.toString() + " - " + e.getMessage());
             return new Object[] { name, null, 0L, p.toString() };
+        }
+    }
+
+    // Helper for errors
+    private static void logError(String message) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("error_log.txt", true))) {
+            writer.write(new Date() + " - " + message + "\n");
+        } catch (IOException logEx) {
+            // If logging fails, print to console
+            System.err.println("Could not write to log file: " + logEx.getMessage());
         }
     }
 
     // Helper to bind a key to a Runnable on any component
     private static void bindKey(JComponent c, int keyCode, String name, Runnable action) {
-    c.getInputMap(JComponent.WHEN_FOCUSED)
-     .put(KeyStroke.getKeyStroke(keyCode, 0), name);
-    c.getActionMap().put(name, new AbstractAction() {
-        @Override
-        public void actionPerformed(java.awt.event.ActionEvent e) {
-            action.run();
-        }
-    });
-}
+        c.getInputMap(JComponent.WHEN_FOCUSED).put(KeyStroke.getKeyStroke(keyCode, 0), name);
+        c.getActionMap().put(name, new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                action.run();
+            }
+        });
+    }
 }
