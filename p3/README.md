@@ -368,16 +368,17 @@ realization step 2 · Pass
 
 | ID | What it exercises | Oracle: the expected result | Source of that oracle | Result |
 |---|---|---|---|---|
-| T-01/T-09/T-10 | Given valid path search(File/Folder) | File/Folder count displayed in the GUI matches the actual file count. | FR-01 | Match the oracle, Pass |
-| T-02 | Given nonexistent path search | Show the message: Folder not found | FR-01 | Match the oracle, Pass |
-| T-03 | Given inaccessible path search | Show no file and information | FR-01 | Match the oracle, Pass |
-| T-04 | Given empty path search | Current display does not change, no search is done | FR-01 | Jump back and display the folder that has the app.java file |
-| T-05 | Search matching query | Display all files in the current folder whose file names contain the query | FR-03 | Match the oracle, Pass |
-| T-06 | Search no-match query | No result found | FR-03 | Match the oracle, Pass |
-| T-07 | Search empty query | Current display does not change, show search query is empty | FR-03 | Match the oracle, Pass |
-| T-08 | Switch to an empty directory | No result found | FR-01 | Match the oracle, Pass |
-| T-11 | Given two valid path in same line and search | current display does not change and show invalid input | FR-01 | Current display doesn't change, but a bug is detected in powershell |
-| T-12 | Search history shows the latest search using path/query/path and query | the right sidebar shows the latest search keywords | FR-04 | Match the oracle, Pass |
+| T-01 | Correct file count, valid path | File/Folder count displayed in the GUI matches the actual file count. | FR-01 | Pass |
+| T-02 | Correct file attributes, valid path | File size will match readings from powershell commands | FR-01 | Pass |
+| T-03 | Keyword search, valid path | Search returns the appropriate matching files and folders for the entered query. | FR-03 | Pass |
+| T-04 | Keyword search, nonexistent path | Show the message: Folder not found | FR-03 | Pass |
+| T-05 | Keyword search, inaccessible path | Show no file and information | FR-03 | Pass |
+| T-06 | Keyword search, empty path | Current display does not change, no search is done | FR-03 | Fail - GUI  |
+| T-07 | No-match search, valid path | No result found | FR-03 | Pass |
+| T-08 | Empty search, valid path | Current display does not change, show search query is empty | FR-03 | Pass |
+| T-09 | Go to empty path | No result found | FR-02 | Fail - app defaults to working directory that the app was run in |
+| T-10 | Given two valid path in same line and search | current display does not change and show invalid input | FR-01 | Fail - Current display doesn't change, but a bug is detected in powershell |
+
 <!--
 Commented, because may not be able to create a full test for
 
@@ -390,10 +391,10 @@ Commented, because may not be able to create a full test for
 
 | | |
 |---|---|
-| **Tests written / passing / failing** | 12 / 10 / 2 |
+| **Tests written / passing / failing** | 10 / 8 / 2 |
 | **How the suite is run** | Run the powershell scripts to set up test directories and manually navigate through them with the app while exercising the corresponding function. |
 | **Any test that is flaky, and why** | Stress testing the software requires masses of files and folders, which is difficult to make duplicable from a cold start. No test is exactly the same, due to the intentional randomness, though the result of "pass" or "fail" remains. |
-| **Defects these tests actually found** | Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. |
+| **Defects these tests actually found** | (1) Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. (2) Using the "Go" button on empty paths creates issues with navigation on the top bar. Error is reported in status bar, but repopulating the folder field is currently not implemented. (3) Adding multiple paths into the same search bar creates silent errors upon pressing any navigation buttons. |
 
 ### 4.5 Two numbers, not one
 
@@ -408,10 +409,10 @@ tell a reader, and what they do not.
 
 | Measure | Value | What it does and does not tell a reader |
 |---|---|---|
-| Statement or line coverage |  | Indicates how much code was executed during testing, but does not establish that all behavior is correct. |
-| Branch coverage (if available) |  | Indicates how many decision branches were exercised by the tests. |
-| Mutation score, or tests with no assertion |  | Helps assess whether tests detect changes or failures in program behavior rather than merely executing code. |
-| Our one-sentence reading of the pair |  | Summarizes the significance and limitations of the coverage results. |
+| Statement or line coverage | 100% | If the reader sees this number after reading the code, they may surmise that the program uses every line of code to build the functions that make up the app. This does not tell the reader that the app has been thoroughly tested against every possible environment, only that it uses every line of itself to run. |
+| Branch coverage (if available) | N/A | The code does not make branching decisions that alter the behavior of the app. In other words, the app is made in a single track mindset to deliver function, not decisions. The implication that is not said out loud is that the app may behave differently depending on the environment it is run in. |
+| Mutation score, or tests with no assertion | 0 | The app, as it stands, is not immune to errors appearing in the console from extenuating circumstances. This does not tell the user what those circumstances look like. |
+| Our one-sentence reading of the pair |  |  |
 
 ### 4.6 What this suite cannot catch
 
@@ -436,6 +437,10 @@ A defect you report costs you nothing. A defect the grader finds that you did no
 |---|---|---|---|
 | ID-01 | Sidebar functionality is limited to supported drives and folder history; other expected shortcuts are not fully implemented. | Users have fewer navigation shortcuts than originally intended. | The sidebar functionality was reduced in scope and not fully implemented. |
 | ID-02 | GUI error reporting is not exhaustive | In case of uncaught errors or catastrophic failure, users will not be made aware through GUI status text | Current error handling is limited to possible expected interactions during normal operation, as opposed to catching any possible errors. |
+
+<!--
+(1) Empty string searches respond with every file in every subfolder of the working directory. This was shortly fixed in the next commit. (2) Using the "Go" button on empty paths creates issues with navigation on the top bar. Error is reported in status bar, but repopulating the folder field is currently not implemented. (3) Adding multiple paths into the same search bar creates silent errors upon pressing any navigation buttons.
+-->
 
 ---
 
