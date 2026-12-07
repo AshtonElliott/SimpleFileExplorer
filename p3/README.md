@@ -127,6 +127,10 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Ashton Elliott | Added to Appendix B: Clean-clone build transcript and performed function test on desktop and laptop for 3.1 | Commit a2d47ec | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Added error logging | Commit ce49aaa | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Yukai Ma | Update Section 4.2, 4.3 | Commit 722bcddc039698a37761e37675321007c58323bf | https://github.com/AshtonElliott/SimpleFileExplorer/commit/722bcddc039698a37761e37675321007c58323bf |
+| Austin Robson | Fixes and updates to section 4 | Commit a2cc120 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Updates to section 4.2 | Commit 64edfb1 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Fixed bugs with invalid paths interactions, updated section 4 of README accordingly | Commit 0e89ca0 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Austin Robson | Filled in section 4.5 | Commit fb4c32c | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 
 
 ### 0.3 Where your evidence lives
