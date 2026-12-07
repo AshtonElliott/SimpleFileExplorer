@@ -412,7 +412,7 @@ tell a reader, and what they do not.
 | Statement or line coverage | 100% | If the reader sees this number after reading the code, they may surmise that the program uses every line of code to build the functions that make up the app. This does not tell the reader that the app has been thoroughly tested against every possible environment, only that it uses every line of itself to run. |
 | Branch coverage (if available) | N/A | The code does not make branching decisions that alter the behavior of the app. In other words, the app is made in a single track mindset to deliver function, not decisions. The implication that is not said out loud is that the app may behave differently depending on the environment it is run in. |
 | Mutation score, or tests with no assertion | 0 | The app, as it stands, is not immune to errors appearing in the console from extenuating circumstances. This does not tell the user what those circumstances look like. |
-| Our one-sentence reading of the pair |  |  |
+| Our one-sentence reading of the pair | The app is patched to work with any of the conditions and inputs outlined in the tests; there is no guarantee over how it works outside of what we have discovered and tested explicitly. | If a reader's system or usage somehow differs from the test scenarios enough, they may be subject to unknown behavior. Nothing is said of what might happen if their app reaches that point. |
 
 ### 4.6 What this suite cannot catch
 
