@@ -350,10 +350,9 @@ Boundary values: 14:59 · 15:00 · 15:01 · Test ID, or NONE: T4, T5; 15:01 NONE
 
 | Input | Classes the specification distinguishes | Boundary values | Test ID, or NONE |
 |---|---|---|---|
-| Given file/folder path and search | Valid path, nonexistent path, inaccessible path, empty path, two path in same line | Root directory, empty path, Random path(nonexistent path), C:\Documents and Settings(inaccessible), two valid path in one line | T-01(valid path), T-02(nonexistent path), T-03(inaccessible path), T-04(empty path), T-11(two path in same line) |
-| Search query | Matching query, no-match query, empty query | Empty string, single-character query, no-match query, exact match | T-05(matching query), T-06(no-match query), T-07(empty query) |
-| Directory contents | Empty directory, directory with only files, directory with subfolders | Empty directory, one file, multiple files/folders | T-08(Empty directory), T-09/test with T-01(directory with files), T-10/test with T-01(directory with subfolders) |
-| Do several searches | path search history, query search history | search only use path 5 times, search only use query 5 times, search using "path, query, path..." 5 times|T-12|
+| File/folder path | Valid path, invalid path, inaccessible path, empty path | Root directory, empty path, Random path(nonexistent path), C:\Documents and Settings(inaccessible), two valid paths in one line | All; every test depends on the path in some way |
+| Search query | Matching query, no-match query, empty query | Empty string, single-character query, no-match query, exact match | T-03, T-04, T-05, T-06, T-07, T-08 |
+| Directory contents | Empty directory, directory with only files, directory with subfolders | Empty directory, one file, multiple files/folders | T-01, T-02 |
 
 ### 4.3 Test inventory and oracle sources
 
