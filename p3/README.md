@@ -131,6 +131,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Austin Robson | Updates to section 4.2 | Commit 64edfb1 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Fixed bugs with invalid paths interactions, updated section 4 of README accordingly | Commit 0e89ca0 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Filled in section 4.5 | Commit fb4c32c | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Ashton Elliott | Updated component diagram to more accurately reflect code | Commit e9dd094 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 
 
 ### 0.3 Where your evidence lives
