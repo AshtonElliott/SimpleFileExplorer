@@ -538,10 +538,10 @@ before you build your slides; they are what you are marked against.
 | | |
 |---|---|
 | **The end-to-end scenario we will show** | |
-| **Who presents which part** | George Chakiath Dani - , Austin Robson - , Yukai Ma - , |
-| **What we will show live vs. from a recording** | we will show the recording |
-| **Fallback if the live run fails** | Demonstration recordings for each segment will be made in case of live errors |
-| **Data we will use (no real personal data, no credentials)** | Example folder, filled with example files and subfolders |
+| **Who presents which part** | Ashton Elliot - Introduce project, problem statement, solution; Yukai Ma - Explain diagrams; Austin Robson - Showcase app; George Chakiath Dani - Closing remarks;  |
+| **What we will show live vs. from a recording** | not applicable (recorded) |
+| **Fallback if the live run fails** | not applicable (recorded) |
+| **Data we will use (no real personal data, no credentials)** | Git clone folder, test folder filled with example files and subfolders |
 
 ---
 
