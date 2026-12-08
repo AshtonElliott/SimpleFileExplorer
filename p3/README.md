@@ -160,25 +160,13 @@ One row per piece of P2 feedback you received, and what you did about it. "No ch
 
 | P2 feedback or finding | What we changed | Where to see it |
 |---|---|---|
-| The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. |  |  |
-| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | Nothing - Confusion cleared up with professor over email |  |
-| The non-trivial-step analysis lists the actor's own inputs as non-trivial. |  |  |
-| And 5.3 reports six bare passes, which cannot all be true once 5.1 contains UI objects. |  |  |
+| The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. | Updated models to match analysis-level specification | p3/domain-model-v2.png, p3/component-diagram_v2.png |
+| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | No change, confusion cleared up with professor over email |  |
+| The non-trivial-step analysis lists the actor's own inputs as non-trivial. | No change, as the project had moved on to developing and testing the app. | N/A |
+| And 5.3 reports six bare passes, which cannot all be true once 5.1 contains UI objects. | No change, as the project had moved on to developing and testing the app. | N/A |
 | In section 6, QAS-01 allows ten minutes to search a folder of 1,000 files - that is not a quality target, and your own S-02 measured a competitor at 39 seconds. | 'Passing' time windows across all conditions have been reduced to 30 seconds.| 2.1 - Delivered Scope, 5.1 - Traceability Matrix |
-| 6.5 maps GUI to GUI, search to search and sidebar to sidebar, which means no architectural work happened between sections 5 and 6. |  |  |
+| 6.5 maps GUI to GUI, search to search and sidebar to sidebar, which means no architectural work happened between sections 5 and 6. | No change, as the project had moved on to developing and testing the app. | N/A |
 | Section 11 is missing entirely. | Discrepancy brought to professor and corrections made in grading | p2/README.md |
-
-<!--
-Most of this is wrong/lying/"hallucinating", so I'm commenting it out for now
-
-| The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. | Review and revise the domain model to represent file-system concepts such as files, folders, permissions, and attributes rather than GUI components. | P3 report – Domain Model. |
-| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | Review and correct the UML relationships and multiplicities to follow standard UML notation. | P3 report – Updated UML diagrams |
-| The non-trivial-step analysis lists the actor's own inputs as non-trivial. | Review the use-case analysis and distinguish meaningful system interactions from inputs provided directly by the actor. | P3 report – Use Case Analysis |
-| And 5.3 reports six bare passes, which cannot all be true once 5.1 contains UI objects. | Reassess the design review results and ensure that reported passes are supported by the updated design and evidence. | P3 report – Design Review |
-| In section 6, QAS-01 allows ten minutes to search a folder of 1,000 files - that is not a quality target, and your own S-02 measured a competitor at 39 seconds. | Review the search performance target and make it more measurable and appropriate for the expected system performance. | P3 report – Quality Attribute Scenarios |
-| 6.5 maps GUI to GUI, search to search and sidebar to sidebar, which means no architectural work happened between sections 5 and 6. | Review the architecture mapping and clarify how the design components realize the system's responsibilities. | P3 report – Architecture Mapping |
-| Section 11 is missing entirely. | Discrepancy brought to professor and corrections made in grading | p2/README.md |
--->
 
 <!--
 | P2 established the baseline architecture, requirements, design decisions, prototype evidence, and implementation for P3.| P3 builds upon the P2 design and moves the project toward its implemented and tested final version. | GitHub commits, source code, tests, and P3 documentation |
