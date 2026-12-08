@@ -466,7 +466,7 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 | FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:273 | Commit e86aafb | OK |
 | FR-03 | Users shall search for strings in directory/file names/contents | Search | app.java:163 | Commit b3f57cd | OK |
 | FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar | Sidebar | app.java:67,76 | Commit dda2fe6 | OK |
-| FR-05 | Errors shall be reported within the GUI | Error Handler | app.java:112 |  | PARTIAL |
+| FR-05 | Errors shall be reported within the GUI | Error Handler | app.java:112 | N/A | PARTIAL |
 | FR-06 | Images shall display with thumbnails | GUI | N/A | N/A | NOT IMPLEMENTED |
 | FR-07 | Users shall be able to create, delete, and rename files. | N/A | N/A | N/A | NOT IMPLEMENTED |
 | FR-08 | Users shall be able to move files from one directory to another. | GUI | N/A | N/A | NOT IMPLEMENTED |
