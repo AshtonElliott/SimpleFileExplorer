@@ -527,7 +527,7 @@ before you build your slides; they are what you are marked against.
 
 | | |
 |---|---|
-| **The end-to-end scenario we will show** | |
+| **The end-to-end scenario we will show** | Opening the file explorer in the git folder; open text files in t-02 and t-03 to show expected file sizes and test file count; navigate t-01 to showcase directory changing, file count, and file attributes; return to original folder with history sidebar to showcase use; use drive sidebar to showcase its use and navigate back to original folder |
 | **Who presents which part** | Ashton Elliot - Introduce project, problem statement, solution; Yukai Ma - Explain diagrams; Austin Robson - Showcase app; Zach Gregory - Traceability matrix; George Chakiath Dani - Testing/quality evidence, limitations and next;  |
 | **What we will show live vs. from a recording** | not applicable (recorded) |
 | **Fallback if the live run fails** | not applicable (recorded) |
@@ -581,7 +581,7 @@ assertions were wrong and were replaced
 | George Chakiath Dani | ChatGPT | Used to organize and draft the initial P3 Section 3 documentation, including build and run instructions, the component inventory, and deviations from the approved P2 design. | Reviewed the suggested content and wording to ensure consistency with the P3 template and the requirements established in P1 and P2. |
 | George Chakiath Dani | ChatGPT | Assist with organizing and drafting P3 Sections 4 and 5 | Reviewed the drafted content to ensure it aligned with the P3 template and report structure before committing to GitHub. |
 | Austin Robson | Claude | Creating code for table modeling and file attribute handling | Code readthrough to check consistency, test run with working app to verify functionality |
-| Austin Robson | Copilot free | Code autocompletes/inline suggestions for implementing path history |  |
+| Austin Robson | Copilot free | Code autocompletes/inline suggestions for implementing path history | Read through code and test in working app |
 | George Chakiath Dani | ChatGPT | Assist with completing and refining the first half of the P3 report, including Sections 1–5 | Used ChatGPT to help organize, draft, and refine available report sections, clarify project requirements, document implementation status, and align the content with the P3 template before reviewing and committing the updates to GitHub in my branch. |
 | George Chakiath Dani | ChatGPT | Complete and refine P3 report Sections 6–8 | Used ChatGPT to help organize and draft the limitations, risks, and next steps; develop the demonstration plan; and document individual contributions and supporting evidence in the P3 report. |
 | George Chakiath Dani | ChatGPT | Complete and refine Section 10 of the P3 report. | Used ChatGPT to help organize Appendix A collaboration evidence, update the contribution table, and refine evidence descriptions for prior contributions. |
