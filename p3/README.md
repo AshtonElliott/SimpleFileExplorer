@@ -1,9 +1,4 @@
-<!--
-HOW TO USE THIS FILE
-- This is the structure we expect, not a form to pad out. It is the P2 document carried forward: sections
-  1 to 3 of your P2 document are brought up to date, and the sections below (1 to 9) are new at this milestone.
-- Guidance from the original template is kept in HTML comments like this one. They do not show when the
-  file is rendered on GitHub or converted to PDF, but you can read them in the source. Delete them before
+<!-- HOW TO USE THIS FILE This is the structure we expect, not a form to pad out. It is the P2 document carried forward: sections 1 to 3 of your P2 document are brought up to date, and the sections below (1 to 9) are new at this milestone. Guidance from the original template is kept in HTML comments like this one. They do not show when the file is rendered on GitHub or converted to PDF, but you can read them in the source. Delete them before
   the final commit. (In the original template these were the blue instruction boxes: "a document that still
   contains them has not been read by its own authors.")
 - Length: aim for 14 to 20 pages of your own content, excluding appendices. Every section carries a budget.
@@ -134,6 +129,7 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Austin Robson | Filled in section 4.5 | Commit fb4c32c | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Ashton Elliott | Updated component diagram to more accurately reflect code | Commit e9dd094 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Zachary Gregory | Filled in missing information about where to see changes for an entry in 0.4 | Commit 96232ea | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Zachary Gregory | Filled in the evidence for FR-05 in 5.1 | Commit cb45c2b | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 
 
 ### 0.3 Where your evidence lives
