@@ -1,9 +1,4 @@
-<!--
-HOW TO USE THIS FILE
-- This is the structure we expect, not a form to pad out. It is the P2 document carried forward: sections
-  1 to 3 of your P2 document are brought up to date, and the sections below (1 to 9) are new at this milestone.
-- Guidance from the original template is kept in HTML comments like this one. They do not show when the
-  file is rendered on GitHub or converted to PDF, but you can read them in the source. Delete them before
+<!-- HOW TO USE THIS FILE This is the structure we expect, not a form to pad out. It is the P2 document carried forward: sections 1 to 3 of your P2 document are brought up to date, and the sections below (1 to 9) are new at this milestone. Guidance from the original template is kept in HTML comments like this one. They do not show when the file is rendered on GitHub or converted to PDF, but you can read them in the source. Delete them before
   the final commit. (In the original template these were the blue instruction boxes: "a document that still
   contains them has not been read by its own authors.")
 - Length: aim for 14 to 20 pages of your own content, excluding appendices. Every section carries a budget.
@@ -37,7 +32,7 @@ Late work is not accepted -->
 |---|---|
 | **Project title** | Simple File Explorer |
 | **Team number and section** | Team 4, Section .010 |
-| **Team members (name · net ID)** | George Chakiath Dani * gnc230001; Austin Robson * axr230166; Yukai Ma * dal833810; Ashton Elliott * aee230007|
+| **Team members (name · net ID)** | George Chakiath Dani * gnc230001; Austin Robson * axr230166; Yukai Ma * dal833810; Ashton Elliott * aee230007; Zachary Gregory * dal465328|
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | P3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
@@ -133,6 +128,8 @@ a91c04, 4f1a9c; PR #28; review on PR #31 · Verifiable at: github.com/team07/com
 | Austin Robson | Fixed bugs with invalid paths interactions, updated section 4 of README accordingly | Commit 0e89ca0 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Austin Robson | Filled in section 4.5 | Commit fb4c32c | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 | Ashton Elliott | Updated component diagram to more accurately reflect code | Commit e9dd094 | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Zachary Gregory | Filled in missing information about where to see changes for an entry in 0.4 | Commit 96232ea | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
+| Zachary Gregory | Filled in the evidence for FR-05 in 5.1 | Commit cb45c2b | https://github.com/AshtonElliott/SimpleFileExplorer/commits/main/ |
 
 
 ### 0.3 Where your evidence lives
@@ -162,7 +159,7 @@ One row per piece of P2 feedback you received, and what you did about it. "No ch
 | P2 feedback or finding | What we changed | Where to see it |
 |---|---|---|
 | The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. | Updated models to match analysis-level specification | p3/domain-model-v2.png, p3/component-diagram_v2.png |
-| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | No change, confusion cleared up with professor over email |  |
+| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | No change, confusion cleared up with professor over email | N/A |
 | The non-trivial-step analysis lists the actor's own inputs as non-trivial. | No change, as the project had moved on to developing and testing the app. | N/A |
 | And 5.3 reports six bare passes, which cannot all be true once 5.1 contains UI objects. | No change, as the project had moved on to developing and testing the app. | N/A |
 | In section 6, QAS-01 allows ten minutes to search a folder of 1,000 files - that is not a quality target, and your own S-02 measured a competitor at 39 seconds. | 'Passing' time windows across all conditions have been reduced to 30 seconds.| 2.1 - Delivered Scope, 5.1 - Traceability Matrix |
@@ -465,7 +462,7 @@ Code: DoorController.java:41 · Evidence: test T7; commit 4f1a9c · Status: OK
 | FR-02 | Folders shall be navigable via mouse or keyboard actions (double click, arrows, enter, backspace, etc) | GUI | app.java:273 | Commit e86aafb | OK |
 | FR-03 | Users shall search for strings in directory/file names/contents | Search | app.java:163 | Commit b3f57cd | OK |
 | FR-04 | Drives, commonly used folders, and folder history shall be displayed in a sidebar | Sidebar | app.java:67,76 | Commit dda2fe6 | OK |
-| FR-05 | Errors shall be reported within the GUI | Error Handler | app.java:112 |  | PARTIAL |
+| FR-05 | Errors shall be reported within the GUI | Error Handler | app.java:112 | N/A | PARTIAL |
 | FR-06 | Images shall display with thumbnails | GUI | N/A | N/A | NOT IMPLEMENTED |
 | FR-07 | Users shall be able to create, delete, and rename files. | N/A | N/A | N/A | NOT IMPLEMENTED |
 | FR-08 | Users shall be able to move files from one directory to another. | GUI | N/A | N/A | NOT IMPLEMENTED |
