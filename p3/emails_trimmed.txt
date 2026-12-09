@@ -1,0 +1,48 @@
+Dear Austin,
+
+Thank you for organising this the way you did. Quoting the feedback line by line made it quick to go through, and one of your five points turns out to be mine, not yours.
+
+Section 11 first. You are right. I opened the file your team submitted and Open Questions is on the page before the baseline declaration, with Q1 and Q2 filled in. The feedback line saying it was missing was wrong.
+
+On the domain model, I will be precise, because your reasoning is exactly the reasoning the exercise is built to catch. A domain model at analysis level records the vocabulary of the problem, not of the solution. For a file explorer that vocabulary is File, Folder, Path, Permission, Attribute, Drive, User. A GUI, a search bar and a sidebar are things your team decided to build in order to serve that domain, and they belong from section 7 onward, where design begins. The test is simple: replace the entire interface tomorrow, and the classes that survive are the domain.
+
+On 5.3, the cascade is real and you spotted it correctly. Once 5.1 contains interface objects, the six checks are being run against the wrong set, which is why they could not all hold. Fixing 5.1 is what fixes 5.3, and that correction carries into P3 rather than being lost.
+
+On QAS-01, a quality target has to be tight enough to rule out a design. Ten minutes for a thousand files rules out nothing, and your own S-02 is why: you measured a competitor beating it by a factor of fifteen. That is not a flaw in S-02, it is S-02 doing its job. A usable version reads something like: search across 1,000 files returns in under two seconds at the 95th percentile on the reference machine. Then thirty-nine seconds is your baseline and your target means something.
+
+On a per-section score sheet, the written feedback is the breakdown: each paragraph in it corresponds to where marks went, and I posted the criterion weights to the whole class today so you can see how the 60 is composed. If after reading it against your document you still think a specific criterion was misread, bring the document to my office. You found one real error already, so the invitation is sincere.
+
+One last thing, and I mean it. Your revision history is the best in the course and your ADRs are the best-structured in the section. Nine dated versions naming who did what is the record of three weeks of work rather than one night, and your 0.1 is honest to your own cost. That is not a consolation prize; it is the habit that makes everything else fixable.
+
+Bests,
+Dr. Seker
+
+~
+
+Dear Austin,
+
+You wrote on 18 November and only one of your six points was answered, in a Canvas comment. That was my failure to come back to you properly, and I am doing it now, point by point in your own order.
+
+On the domain model. I am holding this one, and I want to explain why rather than just restate it, because your reply tells me exactly where the line sits. You wrote that GUI is "the central component that everything answers to" and that Search "encompasses everything related to searching." Both of those are true statements about your architecture, and that is the difficulty: they are design statements. An analysis-level domain model describes the world the software is about, before any software exists. For a file explorer that world contains files, folders, paths, permissions, attributes such as size and timestamps, drives and volumes, a search query and its results. A GUI, a sidebar, an error log and a WSL translator are parts of the thing you are building, not parts of the domain it operates on. The test I would use: if your team abandoned the project tomorrow, which of these would still exist? Files and folders would. The sidebar would not.
+
+I will add that you are not alone. This was the most common analysis-model error in the course this term, which tells me the distinction did not land as clearly in the lectures as it needed to, and I am changing how that session is taught. It does not change the mark, but you should know the finding was about a widespread gap rather than carelessness on your part.
+
+On multiplicity. You are partly right and I will say so. The numbers you used — 1 and 1..* — are correct UML and were taken correctly from the slides. What was marked was the form, not the numbers. In UML a multiplicity sits at an association end, next to the class it constrains, so it reads Folder 1 ——— 0..* File: one folder, many files, each end labelled where it belongs. Writing it as a ratio, "1..*:1", is entity-relationship shorthand rather than UML, and in the second case, "1 Folder 1..*:1 File system", I could not tell which end was which. I also accept that the P2 template's Associations column invites precisely that compressed form, which is something I need to fix in the template rather than in your marks. The deduction here was small; the domain-model point above is what carried the weight.
+
+On the cascade. Your reasoning is sound: if 5.1 had been resolved in your favour, 5.3 would move with it. Since 5.1 stands, so does 5.3. But I want to separate out something that holds independently. Six bare passes on K1 to K6, with nothing recorded as open or failed, was across the whole course the signal of a cross-check that had not really been run. The strongest P2 submissions I read were the ones that recorded a failure honestly — one team reported nine diagram messages against seven table rows and was marked up for it, not down. Reporting a check as passed is a claim; showing what it caught is evidence.
+
+On QAS-01, which is your best question. The problem is not that ten minutes cannot be measured. It is that it is not a target. A quality attribute scenario has to name a source, a stimulus, the artefact, the environment, the response and a response measure, and the measure has to be demanding enough that an implementation could fail it. Ten minutes for a thousand files is so loose that any build passes, so it cannot drive a design decision and it cannot be falsified. Written as a target it would read closer to: under normal load, a user searches a folder of 1,000 files by filename; the system returns first results within 1 second and the complete result set within 3 seconds.
+
+And that is where S-02 comes in, which is the part I think you will find satisfying. Your own spike measured Windows File Explorer at 39 seconds on a comparable task. That measurement is evidence about what users currently endure and what is achievable, so it is the natural calibration point for your target — at or better than 39 seconds, with a margin you can defend. Setting the requirement at 600 seconds after measuring 39 means your requirement contradicted your own data. The answer to your question was already in your document; it just was not connected to section 6.
+
+On section 11. You were right and I was wrong. It is in the submitted PDF on the page before the baseline declaration. That was corrected on 23 November: criterion C1 from 5 to 6, team portion from 28 to 29, your total now 38 out of 60. Thank you for checking the document rather than taking my word for it.
+
+On the breakdown. The written feedback is organised in the rubric's own order, and it says where the weight sits: section 5 is where the document loses most of its marks, followed by the quality-attribute scenarios in section 6. The 23 November correction was recorded against C1. So the short version of where your marks went is the analysis model first, the scenarios second, and almost nothing anywhere else — which is worth saying plainly, because the rest of your document was strong.
+
+That last part is not a consolation line. Your revision history is the best in the course: nine dated versions from 18 October to 8 November, each naming who did what. You were the only team that ran two spikes, and S-02 did what a spike is supposed to do — it produced a number that drove a recorded decision. Your ADRs are the best structured in the section. You also wrote "No PR reviews as of 10/31/26" into your own revision history, at your own cost, which is the kind of honesty that makes a project record worth reading.
+
+For P3: your project record is already better kept than most. The two things to carry over are to keep the analysis model free of anything that would not exist without your software, and to write each quality scenario with a number tight enough that you could fail it.
+
+Bests,
+Dr. Seker
+

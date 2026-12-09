@@ -34,7 +34,7 @@ Late work is not accepted -->
 | **Team number and section** | Team 4, Section .010 |
 | **Team members (name · net ID)** | George Chakiath Dani * gnc230001; Austin Robson * axr230166; Yukai Ma * dal833810; Ashton Elliott * aee230007; Zachary Gregory * dal465328|
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
-| **Release tag or final commit hash** | P3 |
+| **Release tag or final commit hash** | p3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
 | **Document version** | 2.15 |
 | **Date** | 12/1/2026 |
@@ -159,7 +159,7 @@ One row per piece of P2 feedback you received, and what you did about it. "No ch
 | P2 feedback or finding | What we changed | Where to see it |
 |---|---|---|
 | The domain model is populated with software and screen elements rather than domain concepts: GUI is a class whose attributes are 'directory display, search bar, quick access sidebar', and the class list runs GUI, search, sidebar, Error log, WSL translator. An analysis-level domain model carries no technology and no screen widgets - a file explorer's domain is files, folders, permissions and attributes. | Updated models to match analysis-level specification | p3/domain-model-v2.png, p3/component-diagram_v2.png |
-| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | No change, confusion cleared up with professor over email | N/A |
+| The multiplicity notation ('GUI 1:1 Quick access', '1 Folder 1..*:1 File system') is not UML. | No change, confusion cleared up with professor over email | p3/emails_trimmed.txt |
 | The non-trivial-step analysis lists the actor's own inputs as non-trivial. | No change, as the project had moved on to developing and testing the app. | N/A |
 | And 5.3 reports six bare passes, which cannot all be true once 5.1 contains UI objects. | No change, as the project had moved on to developing and testing the app. | N/A |
 | In section 6, QAS-01 allows ten minutes to search a folder of 1,000 files - that is not a quality target, and your own S-02 measured a competitor at 39 seconds. | 'Passing' time windows across all conditions have been reduced to 30 seconds.| 2.1 - Delivered Scope, 5.1 - Traceability Matrix |
