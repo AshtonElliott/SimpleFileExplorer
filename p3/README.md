@@ -524,7 +524,12 @@ before you build your slides; they are what you are marked against.
 
 | | |
 |---|---|
-| **The end-to-end scenario we will show** | Opening the file explorer in the git folder; open text files in t-02 and t-03 to show expected file sizes and test file count; navigate t-01 to showcase directory changing, file count, and file attributes; return to original folder with history sidebar to showcase use; use drive sidebar to showcase its use and navigate back to original folder |
+| **The end-to-end scenario we will show** | Opening the file explorer in the git folder;
+ open p1,p2,p3 folders and open some images to showcase functionality; 
+ open text files in t-02 and t-03 to show expected file sizes and test file count; 
+ navigate t-01 to showcase file count and attributes; 
+ return to original folder with history sidebar to showcase use; 
+ use drive sidebar to showcase its use and navigate back to original folder |
 | **Who presents which part** | Ashton Elliot - Introduce project, problem statement, solution; Yukai Ma - Explain diagrams; Austin Robson - Showcase app; Zach Gregory - Traceability matrix; George Chakiath Dani - Testing/quality evidence, limitations and next;  |
 | **What we will show live vs. from a recording** | not applicable (recorded) |
 | **Fallback if the live run fails** | not applicable (recorded) |
@@ -547,7 +552,7 @@ Copying another member's entry with the names changed is visible and is treated 
 | Member | What I produced · where to verify it · one thing I got wrong and fixed |
 |---|---|
 | George Chakiath Dani | Assisted with completing and refining the first half of the P3 report, including Sections 1–5. Updated documentation, clarified requirements and implementation status, and revised content to better align with the P3 template. Verified in p3/README.md through commits on george_branch, subsequently merged into main. Initially left several report sections incomplete, then revisited and refined them to improve clarity and completeness. |
-| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relavent technical info to README · Verifiable through github commit history showing code iterations and additions to README · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
+| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relevant technical info to README · Verifiable through github commit history showing code iterations and additions to README · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
 | Yukai Ma | Do the test part in Sections 4.2 and 4.3, come out the oracle, and do the test. Also, generate the limitations and risks in Section 6. One thing I got wrong is that I thought the current app.java didn’t match our design, so I asked AI to build a new program according to the design diagrams. But the final result was rejected by teammates because, after our team discussion, my version of SFE was too complex; although it matched the designed structure and partition, it also included a lot of code that was outside our design. So I deleted my version of the code and didn’t merge it into main. Next time, I will be involved in coding earlier so I can have time to adjust the code and help the team to generate a better product. |
 
 ---
