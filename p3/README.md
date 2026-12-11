@@ -36,7 +36,7 @@ Late work is not accepted -->
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | p3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
-| **Document version** | 2.15 |
+| **Document version** | 2.16 |
 | **Date** | 12/1/2026 |
 
 ---
@@ -69,7 +69,7 @@ what a grader can actually open.
 | 2.13 | 12/2/2026 | Austin Robson | Added error logging |
 | 2.14 | 12/4/2026 | Yukai Ma | Updates Section 4.2, 4.3 |
 | 2.15 | 12/7/2026 | Austin Robson | Updated app to restore folder field upon invalid path |
-
+| 2.16 | 12/10/2026 | Austin Robson | Wrapped up document, added presentation video |
 
 ### 0.2 Individual contribution record for P3
 
@@ -552,7 +552,7 @@ Copying another member's entry with the names changed is visible and is treated 
 | Member | What I produced · where to verify it · one thing I got wrong and fixed |
 |---|---|
 | George Chakiath Dani | Assisted with completing and refining the first half of the P3 report, including Sections 1–5. Updated documentation, clarified requirements and implementation status, and revised content to better align with the P3 template. Verified in p3/README.md through commits on george_branch, subsequently merged into main. Initially left several report sections incomplete, then revisited and refined them to improve clarity and completeness. |
-| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relevant technical info to README · Verifiable through github commit history showing code iterations and additions to README · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
+| Austin Robson | Developed app to include features agreed on in baseline, wrote scripts to act as test suite, added relevant technical info to README. Reviewed info added to document to validate contents. Compiled video recordings into final submission · Verifiable through github commit history showing code iterations and additions to README · Enter key usage in the working directory file display was originally going to be drifted away from due to difficulty with JScrollPane and JTable. Feature was fixed after doing research and getting AI to fix syntax to work with current code. |
 | Yukai Ma | Do the test part in Sections 4.2 and 4.3, come out the oracle, and do the test. Also, generate the limitations and risks in Section 6. One thing I got wrong is that I thought the current app.java didn’t match our design, so I asked AI to build a new program according to the design diagrams. But the final result was rejected by teammates because, after our team discussion, my version of SFE was too complex; although it matched the designed structure and partition, it also included a lot of code that was outside our design. So I deleted my version of the code and didn’t merge it into main. Next time, I will be involved in coding earlier so I can have time to adjust the code and help the team to generate a better product. |
 
 ---
