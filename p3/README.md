@@ -586,6 +586,7 @@ assertions were wrong and were replaced
 | Austin Robson | Claude | Added enter key functionality to various panels, consolidated key bound actions with helper methods | Code readthrough to verify sanity, test with running app to verify function |
 | Yukai Ma | Claude | Asking AI to help me generate the test | Get inaccessible paths to test, also asking AI to help find more possible specification distinguishes.|
 | Austin Robson | Claude | Find solution to restoring folder path when invalid path is entered in folder field | Read solution carefully, read through implementation, test in running app |
+| Austin Robson | Claude | Convert markdown into PDF | Check that document isn't broken anywhere |
 
 ---
 
