@@ -35,7 +35,7 @@ Late work is not accepted -->
 | **Team members (name · net ID)** | George Chakiath Dani * gnc230001; Austin Robson * axr230166; Yukai Ma * dal833810; Ashton Elliott * aee230007; Zachary Gregory * dal465328|
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | p3 |
-| **Demonstration slot** | Tuesday 11/8 - 4pm |
+| **Demonstration slot** | Tuesday 12/8 - 4pm |
 | **Demo video** | https://cometmail-my.sharepoint.com/:v:/r/personal/axr230166_utdallas_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Faxr230166_utdallas_edu%2FDocuments%2Fpresentation_audio_fix.mp4&share=cQpwNEjKe0ywTbfD8CUaxe3HEgUDTgWm0N7s-aZTAJUadpu6XA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0 |
 | **Document version** | 2.16 |
 | **Date** | 12/1/2026 |
@@ -525,12 +525,7 @@ before you build your slides; they are what you are marked against.
 
 | | |
 |---|---|
-| **The end-to-end scenario we will show** | Opening the file explorer in the git folder;
- open p1,p2,p3 folders and open some images to showcase functionality; 
- open text files in t-02 and t-03 to show expected file sizes and test file count; 
- navigate t-01 to showcase file count and attributes; 
- return to original folder with history sidebar to showcase use; 
- use drive sidebar to showcase its use and navigate back to original folder |
+| **The end-to-end scenario we will show** | Opening the file explorer in the git folder; open p1,p2,p3 folders and open some images to showcase functionality; open text files in t-02 and t-03 to show expected file sizes and test file count; navigate t-01 to showcase file count and attributes; return to original folder with history sidebar to showcase use; use drive sidebar to showcase its use and navigate back to original folder |
 | **Who presents which part** | Ashton Elliot - Introduce project, problem statement, solution; Yukai Ma - Explain diagrams; Austin Robson - Showcase app; Zach Gregory - Traceability matrix; George Chakiath Dani - Testing/quality evidence, limitations and next;  |
 | **What we will show live vs. from a recording** | not applicable (recorded) |
 | **Fallback if the live run fails** | not applicable (recorded) |
