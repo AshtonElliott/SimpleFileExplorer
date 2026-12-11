@@ -36,6 +36,7 @@ Late work is not accepted -->
 | **Repository URL** | https://github.com/AshtonElliott/SimpleFileExplorer/tree/main/ |
 | **Release tag or final commit hash** | p3 |
 | **Demonstration slot** | Tuesday 11/8 - 4pm |
+| **Demo video** | https://cometmail-my.sharepoint.com/:v:/r/personal/axr230166_utdallas_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Faxr230166_utdallas_edu%2FDocuments%2Fpresentation_audio_fix.mp4&share=cQpwNEjKe0ywTbfD8CUaxe3HEgUDTgWm0N7s-aZTAJUadpu6XA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0 |
 | **Document version** | 2.16 |
 | **Date** | 12/1/2026 |
 
